@@ -1,0 +1,46 @@
+main {
+  margin: 5vh auto;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+#number,
+footer {
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+
+#number {
+  font-variant-numeric: tabular-nums;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-radius: 1rem;
+}
+
+#story {
+  font:
+    1.6rem/1.45 Georgia,
+    serif;
+  margin: 0 0 1.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+#next {
+  color: Canvas;
+  background: var(--accent);
+}
+
+footer {
+  margin-top: 2rem;
+}

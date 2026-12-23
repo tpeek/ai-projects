@@ -2,6 +2,10 @@
 
 Small AI experiments that run in your browser.
 
+## [Tiny Worlds](public/tiny-worlds.html)
+
+Open a generated landscape and read one sentence. Choose **Read on** for the second sentence or **Next world** to explore. The URL preserves the current world. A 279 KB transformer trained from scratch on Apple silicon runs locally in plain JavaScript. See the [training guide and measurements](tools/worlds/README.md).
+
 ## [Tiny Chat](public/tiny-chat.html)
 
 Start the preview below and open Tiny Chat. The first message loads Transformers.js from jsDelivr and your selected model from Hugging Face. Choose [Veyra AI’s Veyra 30M](https://huggingface.co/veyra-ai/Veyra-30M-Instruct) (40 MB, experimental, prone to repetition) or [SmolLM2 135M Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) (137 MB). Sizes exclude the runtime and tokenizer. Switching keeps the conversation and loads the new model on the next send. A worker runs the quantized model using WebAssembly. Up to the last two exchanges accompany each prompt. Messages stay in memory until you reload or choose New chat.

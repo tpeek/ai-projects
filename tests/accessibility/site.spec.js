@@ -17,6 +17,10 @@ for (const path of pages) {
           .toBe(true)
       }
       await scan('initial')
+      if (path.includes('tiny-worlds')) {
+        await page.getByText('Read on').click()
+        await scan('two sentences')
+      }
       if (path.includes('tiny-chat')) {
         await page.route('**/model.js', (r) =>
           r.fulfill({

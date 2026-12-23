@@ -163,3 +163,17 @@ label {
   margin-top: 0.4rem;
   font-size: 0.9rem;
 }
+
+.project + .project {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.project > span:nth-child(2) {
+  flex: 1;
+}
+
+.project .icon {
+  min-width: 1.8rem;
+  text-align: center;
+}

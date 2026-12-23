@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiny Worlds · AI Projects</title>
+    <meta
+      name="description"
+      content="A tiny language model invents imaginary places in your browser."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./worlds.css" />
+    <script type="module" src="./reader.js"></script>
+  </head>
+  <body>
+    <main>
+      <header><a href="./">← AI Projects</a><span id="number"></span></header>
+      <h1>Tiny Worlds</h1>
+      <canvas width="1280" height="450" aria-hidden="true"></canvas>
+      <p role="status" id="story">Finding a world…</p>
+      <noscript>Enable JavaScript to generate a world on this device.</noscript>
+      <div class="actions">
+        <button type="button" id="next" disabled>Next world →</button>
+        <button type="button" id="more" disabled>Read on</button>
+      </div>
+      <footer>Generated on your device · 279 KB language model</footer>
+    </main>
+  </body>
+</html>
