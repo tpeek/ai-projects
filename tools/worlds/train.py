@@ -65,14 +65,52 @@ def world():
     return re.findall(r"\w+|[.]", opening + '. ' + ending + '.')
 
 
+entries = Path(__file__).with_name('almanac.txt').read_text().splitlines()
+
+
+def almanac():
+    opening, *tails = random.choice(entries).split('|')
+    text = (opening + ' ' + random.choice(tails) + '.').format(
+        water=pick('canal|river|lake|sea|reservoir|lagoon|bay|fjord'),
+        room=pick('kitchen|hallway|attic|pantry|bedroom|ballroom|cellar'),
+        action=pick('whistle|sing|sneeze|cry|laugh|speak|hum|shout'),
+        time=pick('sunset|midnight|dawn|dusk|noon|sunrise|supper'),
+        weather=pick('snow|rain|hail|sleet|mist'),
+        opening=pick('window|gate|door|hatch|trapdoor'),
+        vehicle=pick('train|ferry|bus|ship|caravan|coach'),
+        color=pick('violet|silver|green|crimson|golden|blue|copper|pink|yellow|scarlet'),
+        ensemble=pick('tiny orchestra|brass band|choir|string quartet|school band'),
+        devices=pick('clocks|streetlights|telephones|fountains|trains|radios|lifts'),
+        paper=pick('book|map|letter|photograph|newspaper|dictionary|calendar'),
+        era=pick('the future|yesterday|last winter|next summer|tomorrow|the past'),
+        town=pick('Brindle|Low Tide|Orra|Bellwater|Mallow|Port Ember|Thimble|Old Salt|Lumen|Drift|West Moss|Vesper|Pollen|Halfmoon|Silt'),
+        building=pick('library|opera house|palace|bakery|station|hotel|bathhouse|museum|school|post office|observatory|theater|clock tower|hospital'),
+        place=pick('market|pier|quarry|orchard|harbor|square|mill|graveyard|boardwalk|canal|lighthouse|bridge|fountain|old railway'),
+        people=pick('beekeepers|tailors|sailors|children|gardeners|widows|night watchmen|pilots|bakers|fishermen|cats|monks|acrobats|divers|clockmakers|librarians'),
+        animal=pick('moth|bear|whale|hare|fox|snail|wolf|stork|turtle|sparrow|toad|goat|crow|spider|seal|cricket'),
+        day=pick('Tuesday|Friday|Sunday|Monday|Thursday|Saturday|Wednesday'),
+        kin=pick('grandmother|father|sister|neighbor|brother|uncle|mother|daughter|grandfather|son'),
+        objects=pick('keys|violins|paper boats|umbrellas|teeth|seashells|mirrors|blue eggs|watches|postcards|silver bells|lanterns|bones|pears|buttons|glass eyes|spoons|tiny moons|feathers|piano keys'),
+        stuff=pick('cinnamon|salt|moonlight|honey|ink|smoke|thunder|amber|sugar|snow|silence|dust|rain|music|pollen|butter|moss|rust'),
+        price=pick('a silver coin|a ripe plum|a day of your life|a loose tooth|a spoonful of salt|a secret|your oldest memory|a blue feather|a warm stone|a thimble of honey'),
+        event=pick('eclipse|great flood|last harvest|winter festival|long thaw|second sunrise|first frost|lantern parade|migration|coronation'),
+        land=pick('desert|marsh|valley|forest|lagoon|glacier|volcano|peninsula|meadow|canyon'),
+        trees=pick('pines|willows|birches|cedars|apple trees|mangroves|elms|redwoods'),
+        number=pick('two|three|four|five|seven|nine|twelve|thirteen|twenty|a hundred'),
+        sound=pick('breaking glass|distant thunder|rain on tin|a kettle boiling|a door closing|laughter|a train slowing down|a hand full of coins'))
+    return re.findall(r'\w+|[.]', text)
+
+
 parser = argparse.ArgumentParser()
+parser.add_argument('--almanac', action='store_true')
 parser.add_argument('--width', type=int, default=56)
 parser.add_argument('--output', type=Path, default=Path('public'))
 parser.add_argument('--single', action='store_true')
 args = parser.parse_args()
 D, T, H = args.width, 24 if args.single else 40, 4
 assert D % H == 0
-corpus = [world() for _ in range(24000)]
+sample = almanac if args.almanac else world
+corpus = [sample() for _ in range(24000)]
 if args.single:
     corpus = [row[:row.index('.')+1] for row in corpus]
 vocab = ['<pad>', '<start>', '<end>'] + sorted({w for row in corpus for w in row})
@@ -130,10 +168,11 @@ optimizer = optim.AdamW(learning_rate=0.002)
 grad = nn.value_and_grad(model, loss)
 validation = mx.array(rows[-256:])
 args.output.mkdir(parents=True, exist_ok=True)
-for step in range(1601):
+steps = 2400 if args.almanac else 1600
+for step in range(steps+1):
     if step % 200 == 0:
         print(step, 'validation loss', loss(model, validation).item(), flush=True)
-    if step == 1600:
+    if step == steps:
         break
     batch = mx.array(rows[rng.integers(len(rows)-256, size=64)])
     value, gradients = grad(model, batch)
@@ -147,6 +186,7 @@ for block in model.blocks:
 binary = b''.join(np.asarray(w, dtype='<f4').tobytes() for w in weights)
 dictionary = (json.dumps(vocab, indent=2) + '\n').encode()
 assert len(binary) + len(dictionary) <= 1_500_000
-(args.output / 'worlds.bin').write_bytes(binary)
-(args.output / 'worlds.json').write_bytes(dictionary)
+name = 'almanac' if args.almanac else 'worlds'
+(args.output / (name + '.bin')).write_bytes(binary)
+(args.output / (name + '.json')).write_bytes(dictionary)
 print(len(binary)//4, 'parameters;', len(binary)+len(dictionary), 'bytes')

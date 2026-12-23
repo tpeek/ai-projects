@@ -20,6 +20,9 @@ for (const path of pages) {
       if (path.includes('tiny-worlds')) {
         await page.getByText('Read on').click()
         await scan('two sentences')
+        await page.selectOption('#model', 'worlds')
+        await expect(page.getByText('First line')).toBeEnabled()
+        await scan('original model')
       }
       if (path.includes('tiny-chat')) {
         await page.route('**/model.js', (r) =>

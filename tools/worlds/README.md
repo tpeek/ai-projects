@@ -35,3 +35,15 @@ node tools/worlds/compare.js "$runs"
 ```
 
 To replace the public weights and vocabulary, copy both files from the 56 directory. Other widths require updating the dimensions in the reader. Retraining can change the writing for existing links. Review the fixed-seed example in the browser tests before publishing new weights.
+
+## Almanac
+
+The default reader selects Almanac on new visits. Old links with a world number and no model still open Original. Switching keeps the seed, illustration and sentence count. The two models interpret the seed independently, so they can describe entirely different places.
+
+Almanac uses 52 paired scenes in [almanac.txt](almanac.txt). Each line supplies an opening and two possible endings. Training varies the characters, settings and details across 24,000 examples. The browser samples the resulting transformer without loading the scene file. With the same width and context as Original, its larger vocabulary brings the model to 92,232 parameters and 376,990 bytes including vocabulary. Run the following in the training environment to rebuild Almanac without replacing Original.
+
+```sh
+"$runs/env/bin/python" tools/worlds/train.py --almanac
+```
+
+Across 200 seeds (the first 200 positive multiples of 2654435761 modulo 2³²), Almanac produced 126 distinct first three words versus 57 for Original. It produced 197 distinct first sentences versus 200 for Original. Both finished two sentences on every seed. The opening count measures variation in phrasing. Neither metric measures literary quality, and recognizable motifs recur.

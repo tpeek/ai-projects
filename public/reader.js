@@ -4,7 +4,9 @@ const next = document.querySelector('#next')
 const more = document.querySelector('#more')
 const number = document.querySelector('#number')
 const canvas = document.querySelector('canvas')
-let generate
+const picker = document.querySelector('#model')
+const models = new Map()
+let request = 0
 
 // A seeded landscape accompanies each permalink, independent of model sampling.
 function paint(seed) {
@@ -48,45 +50,75 @@ function paint(seed) {
   }
 }
 
-function show() {
-  const params = new URLSearchParams(location.search)
+async function getModel(name) {
+  if (!models.has(name)) {
+    const [binary, dictionary] = await Promise.all([
+      fetch('./' + name + '.bin'),
+      fetch('./' + name + '.json'),
+    ])
+    if (!binary.ok || !dictionary.ok) throw new Error('Download failed')
+    models.set(
+      name,
+      makeGenerator(new Float32Array(await binary.arrayBuffer()), await dictionary.json()),
+    )
+  }
+  return models.get(name)
+}
+
+async function show() {
+  const current = ++request
+  const url = new URL(location.href)
+  const params = url.searchParams
+  // Existing world links predate the picker and must keep their original text.
+  const name =
+    params.get('model') === 'worlds' || (!params.has('model') && params.has('world'))
+      ? 'worlds'
+      : 'almanac'
+  picker.value = name
   let seed = Number(params.get('world'))
   if (!Number.isInteger(seed) || seed < 1 || seed > 4294967295) {
     seed = crypto.getRandomValues(new Uint32Array(1))[0] || 1
-    history.replaceState(null, '', '?world=' + seed)
+    params.set('world', seed)
+    params.set('model', name)
+    history.replaceState(null, '', url)
   }
-  const full = params.has('full')
-  story.textContent = generate(seed, full ? 2 : 1)
   number.textContent = 'World ' + seed
   paint(seed)
-  more.textContent = full ? 'First line' : 'Read on'
-}
-async function load() {
-  next.disabled = true
+  const full = params.has('full')
+  next.disabled = more.disabled = true
+  story.textContent = 'Finding a world…'
   try {
-    const [binary, dictionary] = await Promise.all([fetch('./worlds.bin'), fetch('./worlds.json')])
-    if (!binary.ok || !dictionary.ok) throw new Error('Download failed')
-    generate = makeGenerator(new Float32Array(await binary.arrayBuffer()), await dictionary.json())
-    show()
-    window.onpopstate = show
-    next.onclick = () => {
-      history.pushState(null, '', location.pathname)
-      show()
-    }
-    more.onclick = () => {
-      const url = new URL(location.href)
-      if (url.searchParams.has('full')) url.searchParams.delete('full')
-      else url.searchParams.set('full', '1')
-      history.replaceState(null, '', url)
-      show()
-    }
+    const generate = await getModel(name)
+    if (current !== request) return
+    story.textContent = generate(seed, full ? 2 : 1)
     next.textContent = 'Next world →'
+    more.textContent = full ? 'First line' : 'Read on'
     more.disabled = false
+    next.onclick = () => {
+      history.pushState(null, '', '?model=' + name)
+      show()
+    }
   } catch {
+    if (current !== request) return
     story.textContent = 'The model could not load. Check your connection and try again.'
     next.textContent = 'Retry'
-    next.onclick = load
+    next.onclick = show
   }
   next.disabled = false
 }
-load()
+
+picker.onchange = () => {
+  const url = new URL(location.href)
+  url.searchParams.set('model', picker.value)
+  history.replaceState(null, '', url)
+  show()
+}
+more.onclick = () => {
+  const url = new URL(location.href)
+  if (url.searchParams.has('full')) url.searchParams.delete('full')
+  else url.searchParams.set('full', '1')
+  history.replaceState(null, '', url)
+  show()
+}
+window.onpopstate = show
+show()

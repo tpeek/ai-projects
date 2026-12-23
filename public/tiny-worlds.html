@@ -16,6 +16,13 @@
     <main>
       <header><a href="./">← AI Projects</a><span id="number"></span></header>
       <h1>Tiny Worlds</h1>
+      <div class="picker">
+        <label for="model">Model</label>
+        <select id="model">
+          <option value="almanac">Almanac · 377 KB</option>
+          <option value="worlds">Original · 279 KB</option>
+        </select>
+      </div>
       <canvas width="1280" height="450" aria-hidden="true"></canvas>
       <p role="status" id="story">Finding a world…</p>
       <noscript>Enable JavaScript to generate a world on this device.</noscript>
@@ -23,7 +30,7 @@
         <button type="button" id="next" disabled>Next world →</button>
         <button type="button" id="more" disabled>Read on</button>
       </div>
-      <footer>Generated on your device · 279 KB language model</footer>
+      <footer>Switch models to compare the same world. Both run on your device.</footer>
     </main>
   </body>
 </html>

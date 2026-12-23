@@ -4,7 +4,7 @@ Small AI experiments that run in your browser.
 
 ## [Tiny Worlds](public/tiny-worlds.html)
 
-Open a generated landscape and read one sentence. Choose **Read on** for the second sentence or **Next world** to explore. The URL preserves the current world. A 279 KB transformer trained from scratch on Apple silicon runs locally in plain JavaScript. See the [training guide and measurements](tools/worlds/README.md).
+Open a generated landscape and read one sentence. Choose **Read on** for the second sentence or **Next world** to explore. The URL preserves the current world. Switch between Almanac (377 KB) and Original (279 KB) while keeping the same seed and landscape. Both transformers were trained from scratch on Apple silicon and run locally in plain JavaScript. See the [training guide and measurements](tools/worlds/README.md).
 
 ## [Tiny Chat](public/tiny-chat.html)
 
