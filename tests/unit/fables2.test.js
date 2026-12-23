@@ -2,12 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { makeGenerator } from '../../public/worlds.js'
-import { unpack } from '../../tools/worlds/fables2/unpack.js'
+import { unpack } from '../../public/fables2/unpack.js'
 
-const folder = 'tools/worlds/fables2/models/'
+const folder = 'public/fables2/'
 for (const width of [80, 112]) {
   test('Fables 2 width ' + width + ' is compact and repeatable', () => {
-    const file = readFileSync(folder + width + '-9420.bin')
+    const file = readFileSync(
+      (width === 80 ? folder : 'tools/worlds/fables2/models/') + width + '-9420.bin',
+    )
     const vocab = readFileSync(folder + 'vocab.json')
     assert.ok(file.length + vocab.length <= 1500000)
     const buffer = file.buffer.slice(file.byteOffset, file.byteOffset + file.length)

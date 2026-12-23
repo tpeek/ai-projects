@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent
 SLOTS = {
     k: v.split("|")
     for k, v in (
-        row.split(" ", 1) for row in (ROOT / "words.txt").read_text().splitlines()
+        row.split(" ", 1) for row in (ROOT.parents[2] / "public/fables2/words.txt").read_text().splitlines()
     )
 }
 GROUPS = re.findall(

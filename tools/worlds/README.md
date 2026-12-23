@@ -34,7 +34,7 @@ done
 node tools/worlds/compare.js "$runs"
 ```
 
-The reader uses only Fables. Original and Almanac live in `tools/worlds/archive` for offline comparisons. Retraining can change the writing for existing links. Review the fixed-seed example in the browser tests before publishing new weights.
+The reader uses Fables 2 Small. Original, Almanac and Fables live in `tools/worlds/archive` for offline comparisons. Retraining can change the writing for existing links. Review the fixed-seed example in the browser tests before publishing new weights.
 
 ## Almanac
 
@@ -62,4 +62,4 @@ Fables varied the first few words most often in this sample, while reusing some 
 
 ## Fables 2
 
-See the [training run and evaluation](fables2/README.md) for two experimental int8 models, the expanded source material and the 10,000-world comparisons. Only the original Fables model is in the public reader.
+See the [training run and evaluation](fables2/README.md) for two experimental int8 models, the expanded source material and the 10,000-world comparisons. The public reader uses Fables 2 Small.

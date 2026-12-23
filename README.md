@@ -4,7 +4,9 @@ Small AI experiments that run in your browser.
 
 ## [Tiny Worlds](public/tiny-worlds.html)
 
-Enter a world number from 1 to 4,294,967,295 and choose **Go** or press Enter. **Next world** picks a random number. Bookmark the URL to return to the same landscape and story, including whether you chose **Read on**. Fables, a 645 KB transformer trained on Apple silicon, runs locally in plain JavaScript. See the [training guide and measurements](tools/worlds/README.md).
+Enter a number from 1 to 4,294,967,295 and press **Go** or Enter. **Next world** checks both lines and skips the last 100 distinct world numbers, familiar premises and repeated endings. This browser saves a rolling history locally. If storage is unavailable, the current tab keeps its own history until reload.
+
+Fables 2 Small (318 KB) runs on your device. A bookmark or direct lookup always bypasses the filter. World numbers from earlier models keep their landscape but now use Fables 2 Small for the story. See the [training run and measurements](tools/worlds/fables2/README.md).
 
 ## [Tiny Chat](public/tiny-chat.html)
 

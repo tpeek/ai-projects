@@ -8,15 +8,19 @@ try {
   await page.route('http://localhost/**', (route) => {
     const name = new URL(route.request().url()).pathname
     if (name === '/') return route.fulfill({ body: '<!doctype html>', contentType: 'text/html' })
-    const file = name === '/worlds.js' ? 'public/worlds.js' : folder + 'unpack.js'
+    const file = name === '/worlds.js' ? 'public/worlds.js' : 'public/fables2/unpack.js'
     return route.fulfill({ path: file, contentType: 'text/javascript' })
   })
   await page.goto('http://localhost/')
   for (const width of [72, 80, 112]) {
     const binary = readFileSync(
-      width === 72 ? 'public/fables.bin' : folder + 'models/' + width + '-9420.bin',
+      width === 72
+        ? 'tools/worlds/archive/fables.bin'
+        : (width === 80 ? 'public/fables2/' : folder + 'models/') + width + '-9420.bin',
     )
-    const vocab = readFileSync(width === 72 ? 'public/fables.json' : folder + 'models/vocab.json')
+    const vocab = readFileSync(
+      width === 72 ? 'tools/worlds/archive/fables.json' : 'public/fables2/vocab.json',
+    )
     const stats = await page.evaluate(
       async ({ width, vocab, encoded }) => {
         const { makeGenerator } = await import('/worlds.js')

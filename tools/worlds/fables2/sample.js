@@ -1,15 +1,17 @@
 // Run from the repository root. Each shard uses disjoint, deterministic seeds.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { unpack } from './unpack.js'
+import { unpack } from '../../../public/fables2/unpack.js'
 import { makeGenerator } from '../../../public/worlds.js'
 
 const [folder, model, temperature = '1', count = '200', shard = '0', workers = '1'] =
   process.argv.slice(2)
 const baseline = model === 'fables'
 const width = baseline ? 72 : Number(model.split('-')[0])
-const vocab = JSON.parse(readFileSync(baseline ? 'public/fables.json' : join(folder, 'vocab.json')))
-const bytes = readFileSync(baseline ? 'public/fables.bin' : join(folder, model))
+const vocab = JSON.parse(
+  readFileSync(baseline ? 'tools/worlds/archive/fables.json' : join(folder, 'vocab.json')),
+)
+const bytes = readFileSync(baseline ? 'tools/worlds/archive/fables.bin' : join(folder, model))
 const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length)
 const params =
   baseline || model.endsWith('.float') ? new Float32Array(buffer) : unpack(buffer, width)

@@ -1,10 +1,12 @@
 # Fables 2 experiment
 
-Two candidate models trained on the same Mac. Both remain local to the experiment. The public Tiny Worlds reader still uses the first Fables model.
+Tiny Worlds uses the 80-wide Fables 2 Small model in [public/fables2](../../../public/fables2). The 112-wide model remains available for offline comparisons. Both were trained on the same Mac.
+
+Random exploration checks both sentences against the 100 most recently visited distinct worlds. The browser masks the interchangeable words and phrases used in training, longest first. A matching opening or ending vetoes the candidate. This catches changed names and objects, but arbitrary paraphrases can slip through. Direct lookups, bookmarks and browser history always work. The reader remembers a visit once per world number and skips saving extra entries when toggling the second sentence.
 
 ## What changed
 
-The [source](tales.txt) has 20 themes and 100 story families. Each family has a sentence frame, ten different premise clauses and five possible endings shared within the family. This yields 1,000 premise combinations and 5,000 pairs before names, times, professions or other details change. Each pair has 200 [word substitutions](words.txt). The builder checks all 1,000,000 finished stories for exact duplicates. A separate [set of 20 premises](heldout.txt) supplies 640 unseen examples using familiar vocabulary and styles. The data is synthetic and deliberately constrained. These are not a million independently written works.
+The [source](tales.txt) has 20 themes and 100 story families. Each family has a sentence frame, ten different premise clauses and five possible endings shared within the family. This yields 1,000 premise combinations and 5,000 pairs before names, times, professions or other details change. Each pair has 200 [word substitutions](../../../public/fables2/words.txt). The builder checks all 1,000,000 finished stories for exact duplicates. A separate [set of 20 premises](heldout.txt) supplies 640 unseen examples using familiar vocabulary and styles. The data is synthetic and deliberately constrained. These are not a million independently written works.
 
 The training mix was 40% everyday magic, 20% comedy, 15% nature, 10% reflective stories, 10% eerie stories and 5% surreal stories. These are training frequencies. The sampler does not enforce quotas.
 
@@ -26,7 +28,7 @@ The training mix was 40% everyday magic, 20% comedy, 15% nature, 10% reflective 
 | Warm generation median             |  4.8 ms |         9.0 ms |        12.2 ms |
 | Warm generation p95                |  5.6 ms |        10.8 ms |        14.7 ms |
 
-Each seed is a positive multiple of 2654435761 modulo 2³². Premise recognition uses the source patterns with substitutions removed. The baseline uses permissive slot matching. Fables 2 checks each slot against its vocabulary. A match to a family does not imply a good ending. The higher text diversity includes substitutions in familiar frames. The smaller model is the provisional choice for size and speed among the two candidates. Writing quality remains a blind-review question.
+Each seed is a positive multiple of 2654435761 modulo 2³². Premise recognition uses the source patterns with substitutions removed. The baseline uses permissive slot matching. Fables 2 checks each slot against its vocabulary. A match to a family does not imply a good ending. The higher text diversity includes substitutions in familiar frames. The smaller model was selected for the reader.
 
 In a manual sample the best endings made a small observation about the premise. The tailors who traveled to work by sneezes needed helmets on Mondays. A mirror showing a hand on your shoulder was warm the previous day. Some endings felt interchangeable. A few outputs lost grammatical structure entirely. Fables 2 small had 20 stories outside the authored premise/ending pair patterns and large had 12. The 10,000-seed scores include those samples. Capitalization, sentence counts, article heuristics and repeated words are diagnostics, not a full grammar or literary evaluation.
 
@@ -67,4 +69,4 @@ bash "$scripts/evaluate.sh"
 "$PY" "$scripts/assess.py" "$RUN"
 ```
 
-Model retraining can change outputs across platforms. To sample the saved small model without training, run `node tools/worlds/fables2/sample.js tools/worlds/fables2/models 80-9420.bin 1 100` and inspect the generated JSON lines in that folder. Change 80 to 112 for the larger model. The public reader has no selector or link to the private review.
+Model retraining can change outputs across platforms. To sample the saved small model without training, run `cp public/fables2/{80-9420.bin,vocab.json} tools/worlds/fables2/models/112-9420.bin "$RUN" && node tools/worlds/fables2/sample.js "$RUN" 80-9420.bin 1 100` using a scratch directory for `$RUN`. Pass `112-9420.bin` to the sampler for the larger model. The public reader has no selector or link to the private review.

@@ -7,7 +7,7 @@ for (const [name, width] of [
   ['almanac', 56],
   ['fables', 72],
 ]) {
-  const folder = name === 'fables' ? 'public/' : 'tools/worlds/archive/'
+  const folder = 'tools/worlds/archive/'
   const binary = readFileSync(folder + name + '.bin')
   const dictionary = readFileSync(folder + name + '.json')
   const weights = new Float32Array(binary.buffer, binary.byteOffset, binary.byteLength / 4)

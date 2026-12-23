@@ -118,7 +118,7 @@ parser.add_argument('--dump-corpus', type=Path, help='Write the training split w
 parser.add_argument('--single', action='store_true')
 args = parser.parse_args()
 if args.output is None:
-    args.output = Path('public' if args.fables else 'tools/worlds/archive')
+    args.output = Path('tools/worlds/archive')
 D, T, H = args.width or (72 if args.fables else 56), 24 if args.single else 40, 4
 assert D % H == 0
 if args.fables or args.almanac:

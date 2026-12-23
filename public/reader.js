@@ -1,3 +1,5 @@
+import { unpack } from './fables2/unpack.js'
+import { makeHistory } from './recent.js'
 import { makeGenerator } from './worlds.js'
 const story = document.querySelector('#story')
 const next = document.querySelector('#next')
@@ -5,7 +7,7 @@ const more = document.querySelector('#more')
 const number = document.querySelector('#number')
 const canvas = document.querySelector('canvas')
 const error = document.querySelector('#error')
-let generate
+let generate, recent, current
 
 // A seeded landscape accompanies each permalink, independent of model sampling.
 function paint(seed) {
@@ -59,24 +61,38 @@ function resetError() {
   error.textContent = ''
 }
 
-function show() {
+function show(candidate) {
+  if (!generate) return
   const url = new URL(location.href)
   const params = url.searchParams
-  const seed = parseWorld(params.get('world')) || crypto.getRandomValues(new Uint32Array(1))[0] || 1
+  const seed = parseWorld(params.get('world'))
+  if (!seed) return randomWorld(true)
   params.delete('model')
   params.set('world', seed)
   history.replaceState(null, '', url)
   resetError()
   number.value = String(seed).padStart(10, '0')
   paint(seed)
-  const full = params.has('full')
-  more.textContent = full ? 'First line' : 'Read on'
-  if (generate) story.textContent = generate(seed, full ? 2 : 1)
+  current = candidate ?? { seed, text: generate(seed) }
+  recent.remember(seed, current.text)
+  renderStory(params.has('full'))
 }
 
-function visit(seed) {
-  history.pushState(null, '', seed ? '?world=' + seed : location.pathname)
-  show()
+function renderStory(full) {
+  more.textContent = full ? 'First line' : 'Read on'
+  story.textContent = full ? current.text : current.text.replace(/\. .*/, '.')
+}
+
+function randomWorld(replace = false) {
+  const candidate = recent.choose(generate, () => crypto.getRandomValues(new Uint32Array(1))[0])
+  if (!candidate) {
+    error.textContent = 'Could not find a new world. Try again.'
+    return
+  }
+  const url = '?world=' + candidate.seed
+  if (replace) history.replaceState(null, '', url)
+  else history.pushState(null, '', url)
+  show(candidate)
 }
 
 number.oninput = resetError
@@ -89,23 +105,25 @@ number.form.onsubmit = (event) => {
     number.focus()
     return
   }
-  visit(seed)
+  history.pushState(null, '', '?world=' + seed)
+  show()
 }
 
 async function load() {
   next.disabled = true
   story.textContent = 'Finding a world…'
   try {
-    const [binary, dictionary] = await Promise.all([fetch('./fables.bin'), fetch('./fables.json')])
-    if (!binary.ok || !dictionary.ok) throw new Error('Download failed')
-    generate = makeGenerator(
-      new Float32Array(await binary.arrayBuffer()),
-      await dictionary.json(),
-      72,
-    )
+    const [binary, dictionary, words] = await Promise.all([
+      fetch('./fables2/80-9420.bin'),
+      fetch('./fables2/vocab.json'),
+      fetch('./fables2/words.txt'),
+    ])
+    if (!binary.ok || !dictionary.ok || !words.ok) throw new Error('Download failed')
+    recent = makeHistory(await words.text())
+    generate = makeGenerator(unpack(await binary.arrayBuffer(), 80), await dictionary.json(), 80)
     show()
     next.textContent = 'Next world →'
-    next.onclick = () => visit()
+    next.onclick = () => randomWorld()
     more.disabled = false
   } catch {
     story.textContent = 'The model could not load. Check your connection and try again.'
@@ -120,8 +138,7 @@ more.onclick = () => {
   if (url.searchParams.has('full')) url.searchParams.delete('full')
   else url.searchParams.set('full', '1')
   history.replaceState(null, '', url)
-  show()
+  renderStory(url.searchParams.has('full'))
 }
-window.onpopstate = show
-show()
+window.onpopstate = () => show()
 load()
