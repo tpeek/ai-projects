@@ -67,7 +67,7 @@ function show() {
   params.set('world', seed)
   history.replaceState(null, '', url)
   resetError()
-  number.value = seed
+  number.value = String(seed).padStart(10, '0')
   paint(seed)
   const full = params.has('full')
   more.textContent = full ? 'First line' : 'Read on'
