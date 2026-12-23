@@ -7,8 +7,9 @@ for (const [name, width] of [
   ['almanac', 56],
   ['fables', 72],
 ]) {
-  const binary = readFileSync('public/' + name + '.bin')
-  const dictionary = readFileSync('public/' + name + '.json')
+  const folder = name === 'fables' ? 'public/' : 'tools/worlds/archive/'
+  const binary = readFileSync(folder + name + '.bin')
+  const dictionary = readFileSync(folder + name + '.json')
   const weights = new Float32Array(binary.buffer, binary.byteOffset, binary.byteLength / 4)
   const generate = makeGenerator(weights, JSON.parse(dictionary), width)
   const stories = Array.from({ length: 200 }, (_, i) => generate(((i + 1) * 2654435761) >>> 0))

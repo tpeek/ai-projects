@@ -2,10 +2,10 @@ import { test, expect } from '@playwright/test'
 test('real model generates repeatable worlds and optional continuations', async ({ page }) => {
   await page.goto('/tiny-worlds.html?world=2654435761')
   const story = page.getByRole('status')
-  const first = 'Nobody knows who built the city of tiny shells.'
+  const first = 'Evening in Silt is a blue bruise the size of a peninsula.'
   await expect(story).toHaveText(first)
   await page.getByText('Read on').click()
-  const full = first + ' On Sundays the ghosts collect songs in teacups.'
+  const full = first + ' By morning it has turned yellow.'
   await expect(story).toHaveText(full)
   await page.reload()
   await expect(story).toHaveText(full)
@@ -18,53 +18,42 @@ test('real model generates repeatable worlds and optional continuations', async 
 })
 
 test('retry after a failed model download', async ({ page }) => {
-  await page.route('**/almanac.bin', (route) => route.abort(), { times: 1 })
+  await page.route('**/fables.bin', (route) => route.abort(), { times: 1 })
   await page.goto('/tiny-worlds.html')
   await page.getByText('Retry').click()
   await expect(page.getByText('Read on')).toBeEnabled()
 })
 
-test('switch models without losing the landscape, story length or permalink', async ({ page }) => {
+test('lookup, validation, old links and browser history use Fables', async ({ page }) => {
   const downloads = []
-  page.on('request', (request) => {
-    if (request.url().endsWith('.bin')) downloads.push(new URL(request.url()).pathname)
+  page.on('request', (r) => {
+    if (r.url().endsWith('.bin')) downloads.push(new URL(r.url()).pathname)
   })
-  await page.goto('/tiny-worlds.html?model=almanac&world=2654435761&full=1')
-  const picker = page.getByLabel('Model')
+  await page.goto('/tiny-worlds.html?model=worlds&world=1')
+  const input = page.getByLabel('World', { exact: true })
   const story = page.getByRole('status')
-  const text =
-    'Every Saturday the bathhouse walks down to the pier. It always comes home with wet feet.'
-  await expect(story).toHaveText(text)
-  expect(downloads).toEqual(['/almanac.bin'])
-  const image = () => page.locator('canvas').evaluate((c) => c.toDataURL())
-  const scene = await image()
-  await picker.selectOption('worlds')
-  await expect(story).toHaveText(
-    'Nobody knows who built the city of tiny shells. On Sundays the ghosts collect songs in teacups.',
-  )
-  expect(await image()).toBe(scene)
-  await picker.selectOption('fables')
-  await expect(story).toHaveText(
-    'Evening in Silt is a blue bruise the size of a peninsula. By morning it has turned yellow.',
-  )
-  expect(await image()).toBe(scene)
-  await expect(page).toHaveURL(/model=fables/)
-  await picker.selectOption('worlds')
-  await expect(story).toContainText('tiny shells')
-  expect(downloads).toEqual(['/almanac.bin', '/worlds.bin', '/fables.bin'])
-  await picker.selectOption('fables')
-  await page.reload()
-  await expect(picker).toHaveValue('fables')
-  await expect(story).toHaveText(
-    'Evening in Silt is a blue bruise the size of a peninsula. By morning it has turned yellow.',
-  )
-  await picker.selectOption('almanac')
-  await expect(story).toHaveText(text)
-  await page.reload()
-  await expect(story).toHaveText(text)
-  await page.getByText('Next world →').click()
-  await expect(picker).toHaveValue('almanac')
+  await expect(input).toHaveValue('1')
+  await expect(page).toHaveURL(/html[?]world=1$/)
   await expect(page.getByText('Read on')).toBeEnabled()
+  const original = await story.textContent()
+  for (const value of ['0', '4294967296', '2.5', 'abc', '']) {
+    await input.fill(value)
+    await input.press('Enter')
+    await expect(page.getByRole('alert')).toContainText('whole number')
+    await expect(story).toHaveText(original)
+  }
+  await input.fill('4294967295')
+  await input.press('Enter')
+  await expect(page).toHaveURL(/world=4294967295$/)
+  await input.fill('2654435761')
+  await page.getByRole('button', { name: 'Go' }).click()
+  await expect(story).toHaveText('Evening in Silt is a blue bruise the size of a peninsula.')
+  await page.goBack()
+  await expect(input).toHaveValue('4294967295')
+  await page.goBack()
+  await expect(input).toHaveValue('1')
+  await expect(story).toHaveText(original)
+  expect(downloads).toEqual(['/fables.bin'])
 })
 
 for (const width of [320, 1280]) {

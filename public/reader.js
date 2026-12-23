@@ -4,14 +4,8 @@ const next = document.querySelector('#next')
 const more = document.querySelector('#more')
 const number = document.querySelector('#number')
 const canvas = document.querySelector('canvas')
-const picker = document.querySelector('#model')
-const models = new Map()
-const widths = new Map([
-  ['worlds', 56],
-  ['almanac', 56],
-  ['fables', 72],
-])
-let request = 0
+const error = document.querySelector('#error')
+let generate
 
 // A seeded landscape accompanies each permalink, independent of model sampling.
 function paint(seed) {
@@ -55,72 +49,72 @@ function paint(seed) {
   }
 }
 
-async function getModel(name) {
-  if (!models.has(name)) {
-    const [binary, dictionary] = await Promise.all([
-      fetch('./' + name + '.bin'),
-      fetch('./' + name + '.json'),
-    ])
-    if (!binary.ok || !dictionary.ok) throw new Error('Download failed')
-    models.set(
-      name,
-      makeGenerator(
-        new Float32Array(await binary.arrayBuffer()),
-        await dictionary.json(),
-        widths.get(name),
-      ),
-    )
-  }
-  return models.get(name)
+function parseWorld(value) {
+  const id = Number(value)
+  return /^\d+$/.test(value) && id >= 1 && id <= 4294967295 ? id : null
 }
 
-async function show() {
-  const current = ++request
+function resetError() {
+  number.removeAttribute('aria-invalid')
+  error.textContent = ''
+}
+
+function show() {
   const url = new URL(location.href)
   const params = url.searchParams
-  // Existing world links predate the picker and must keep their original text.
-  const requested = params.get('model')
-  const fallback = !params.has('model') && params.has('world') ? 'worlds' : 'almanac'
-  const name = widths.has(requested) ? requested : fallback
-  picker.value = name
-  let seed = Number(params.get('world'))
-  if (!Number.isInteger(seed) || seed < 1 || seed > 4294967295) {
-    seed = crypto.getRandomValues(new Uint32Array(1))[0] || 1
-    params.set('world', seed)
-    params.set('model', name)
-    history.replaceState(null, '', url)
-  }
-  number.textContent = 'World ' + seed
+  const seed = parseWorld(params.get('world')) || crypto.getRandomValues(new Uint32Array(1))[0] || 1
+  params.delete('model')
+  params.set('world', seed)
+  history.replaceState(null, '', url)
+  resetError()
+  number.value = seed
   paint(seed)
   const full = params.has('full')
-  next.disabled = more.disabled = true
+  more.textContent = full ? 'First line' : 'Read on'
+  if (generate) story.textContent = generate(seed, full ? 2 : 1)
+}
+
+function visit(seed) {
+  history.pushState(null, '', seed ? '?world=' + seed : location.pathname)
+  show()
+}
+
+number.oninput = resetError
+number.form.onsubmit = (event) => {
+  event.preventDefault()
+  const seed = parseWorld(number.value.trim())
+  if (!seed) {
+    number.setAttribute('aria-invalid', 'true')
+    error.textContent = 'Enter a whole number from 1 to 4,294,967,295.'
+    number.focus()
+    return
+  }
+  visit(seed)
+}
+
+async function load() {
+  next.disabled = true
   story.textContent = 'Finding a world…'
   try {
-    const generate = await getModel(name)
-    if (current !== request) return
-    story.textContent = generate(seed, full ? 2 : 1)
+    const [binary, dictionary] = await Promise.all([fetch('./fables.bin'), fetch('./fables.json')])
+    if (!binary.ok || !dictionary.ok) throw new Error('Download failed')
+    generate = makeGenerator(
+      new Float32Array(await binary.arrayBuffer()),
+      await dictionary.json(),
+      72,
+    )
+    show()
     next.textContent = 'Next world →'
-    more.textContent = full ? 'First line' : 'Read on'
+    next.onclick = () => visit()
     more.disabled = false
-    next.onclick = () => {
-      history.pushState(null, '', '?model=' + name)
-      show()
-    }
   } catch {
-    if (current !== request) return
     story.textContent = 'The model could not load. Check your connection and try again.'
     next.textContent = 'Retry'
-    next.onclick = show
+    next.onclick = load
   }
   next.disabled = false
 }
 
-picker.onchange = () => {
-  const url = new URL(location.href)
-  url.searchParams.set('model', picker.value)
-  history.replaceState(null, '', url)
-  show()
-}
 more.onclick = () => {
   const url = new URL(location.href)
   if (url.searchParams.has('full')) url.searchParams.delete('full')
@@ -130,3 +124,4 @@ more.onclick = () => {
 }
 window.onpopstate = show
 show()
+load()

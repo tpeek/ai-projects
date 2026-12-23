@@ -14,16 +14,21 @@
   </head>
   <body>
     <main>
-      <header><a href="./">← AI Projects</a><span id="number"></span></header>
+      <header><a href="./">← AI Projects</a></header>
       <h1>Tiny Worlds</h1>
-      <div class="picker">
-        <label for="model">Model</label>
-        <select id="model">
-          <option value="almanac">Almanac · 377 KB</option>
-          <option value="fables">Fables · 645 KB</option>
-          <option value="worlds">Original · 279 KB</option>
-        </select>
-      </div>
+      <form>
+        <label for="number">World</label>
+        <input
+          id="number"
+          name="world"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          aria-describedby="error"
+        />
+        <button type="submit">Go</button>
+      </form>
+      <p id="error" role="alert"></p>
       <canvas width="1280" height="450" aria-hidden="true"></canvas>
       <div class="actions">
         <button type="button" id="next" disabled>Next world →</button>
@@ -31,7 +36,19 @@
       </div>
       <p role="status" id="story">Finding a world…</p>
       <noscript>Enable JavaScript to generate a world on this device.</noscript>
-      <footer>Switch models to compare the same world. All three run on your device.</footer>
+      <details>
+        <summary>About Tiny Worlds</summary>
+        <p>
+          Each world starts with a number. <strong>Next world</strong> picks one at random. Enter a
+          number from 1 to 4,294,967,295 or bookmark the page to return to the same story and
+          landscape.
+        </p>
+        <p>
+          Fables is a 645 KB language model trained on a Mac using 48,000 variations on 92 short
+          tales. It writes in your browser. A separate drawing program uses the same number to paint
+          the landscape.
+        </p>
+      </details>
     </main>
   </body>
 </html>

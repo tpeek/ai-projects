@@ -6,16 +6,18 @@ header {
   margin-bottom: 1.5rem;
 }
 
-#number,
-footer {
-  color: var(--accent);
-  font-size: 0.88rem;
+form {
+  margin-top: 1rem;
+  justify-content: flex-start;
 }
 
 #number {
-  min-inline-size: min(10.5em, 100%);
-  text-align: right;
   font-variant-numeric: tabular-nums;
+  flex: 0 1 11ch;
+}
+
+#error:empty {
+  margin: 0;
 }
 
 canvas {
@@ -43,20 +45,14 @@ canvas {
   background: var(--accent);
 }
 
-footer {
+details {
   margin-top: 2rem;
+  border-top: 1px solid var(--accent);
 }
 
-.picker {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.picker select {
-  width: auto;
-  max-width: 100%;
-  margin: 0;
+summary {
+  padding: 0.8rem 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
 }

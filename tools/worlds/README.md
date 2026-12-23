@@ -2,7 +2,7 @@
 
 A two-block causal transformer learns word sequences from 24,000 procedurally composed descriptions. The final 256 examples are held out. Both sets use the same sentence patterns, so validation loss measures prediction within this narrow style. The model often reuses phrases and can pair unrelated ideas. It has no general knowledge.
 
-The reader loads the 56-wide model, with four attention heads, tied word embeddings, learned positions and 68,992 float32 parameters. The vocabulary includes punctuation and special tokens. Only the weights and vocabulary count toward the model size. The procedural landscape uses the same seed as the text and does not interpret the words.
+The first experiment used a 56-wide model, with four attention heads, tied word embeddings, learned positions and 68,992 float32 parameters. The vocabulary includes punctuation and special tokens. Only the weights and vocabulary count toward the model size. The procedural landscape uses the same seed as the text and does not interpret the words.
 
 ## Measurements
 
@@ -34,11 +34,9 @@ done
 node tools/worlds/compare.js "$runs"
 ```
 
-To replace the public weights and vocabulary, copy both files from the 56 directory. Other widths require updating the dimensions in the reader. Retraining can change the writing for existing links. Review the fixed-seed example in the browser tests before publishing new weights.
+The reader uses only Fables. Original and Almanac live in `tools/worlds/archive` for offline comparisons. Retraining can change the writing for existing links. Review the fixed-seed example in the browser tests before publishing new weights.
 
 ## Almanac
-
-The default reader selects Almanac on new visits. Old links with a world number and no model still open Original. Switching keeps the seed, illustration and sentence count. The two models interpret the seed independently, so they can describe entirely different places.
 
 Almanac uses 52 paired scenes in [almanac.txt](almanac.txt). Each line supplies an opening and two possible endings. Training varies the characters, settings and details across 24,000 examples. The browser samples the resulting transformer without loading the scene file. With the same width and context as Original, its larger vocabulary brings the model to 92,232 parameters and 376,990 bytes including vocabulary. Run the following in the training environment to rebuild Almanac without replacing Original.
 
@@ -60,4 +58,4 @@ Run `node tools/worlds/variety.js` to compare the same 200 seeds using the brows
 | Almanac  |                    376,990 |      126 |             197 |     151 |
 | Fables   |                    645,168 |      138 |             193 |     146 |
 
-Fables varied the first few words most often in this sample, while reusing some complete lines more often. The model learns from a limited set of authored plots and can reproduce them closely. To compare tone, switch models with **Read on** expanded.
+Fables varied the first few words most often in this sample, while reusing some complete lines more often. The model learns from a limited set of authored plots and can reproduce them closely. The comparison command prints sample stories from all three models.

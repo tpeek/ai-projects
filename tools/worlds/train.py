@@ -113,9 +113,11 @@ styles = parser.add_mutually_exclusive_group()
 styles.add_argument('--almanac', action='store_true')
 styles.add_argument('--fables', action='store_true')
 parser.add_argument('--width', type=int, default=None)
-parser.add_argument('--output', type=Path, default=Path('public'))
+parser.add_argument('--output', type=Path, default=None)
 parser.add_argument('--single', action='store_true')
 args = parser.parse_args()
+if args.output is None:
+    args.output = Path('public' if args.fables else 'tools/worlds/archive')
 D, T, H = args.width or (72 if args.fables else 56), 24 if args.single else 40, 4
 assert D % H == 0
 if args.fables or args.almanac:

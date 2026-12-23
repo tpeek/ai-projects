@@ -4,7 +4,7 @@ Small AI experiments that run in your browser.
 
 ## [Tiny Worlds](public/tiny-worlds.html)
 
-Open a generated landscape and read one sentence. Choose **Read on** for the second sentence or **Next world** to explore. The URL preserves the current world. Compare Almanac (377 KB), Fables (645 KB) and Original (279 KB) while keeping the same seed and landscape. All three transformers were trained from scratch on Apple silicon and run locally in plain JavaScript. See the [training guide and measurements](tools/worlds/README.md).
+Enter a world number from 1 to 4,294,967,295 and choose **Go** or press Enter. **Next world** picks a random number. Bookmark the URL to return to the same landscape and story, including whether you chose **Read on**. Fables, a 645 KB transformer trained on Apple silicon, runs locally in plain JavaScript. See the [training guide and measurements](tools/worlds/README.md).
 
 ## [Tiny Chat](public/tiny-chat.html)
 
