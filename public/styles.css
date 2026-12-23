@@ -73,6 +73,7 @@ button[type='submit'] {
 }
 
 .icon {
+  white-space: nowrap;
   padding: 1rem;
   letter-spacing: 0.15em;
   border-bottom-left-radius: 0;
