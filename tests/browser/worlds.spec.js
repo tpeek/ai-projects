@@ -43,9 +43,23 @@ test('switch models without losing the landscape, story length or permalink', as
     'Nobody knows who built the city of tiny shells. On Sundays the ghosts collect songs in teacups.',
   )
   expect(await image()).toBe(scene)
+  await picker.selectOption('fables')
+  await expect(story).toHaveText(
+    'Evening in Silt is a blue bruise the size of a peninsula. By morning it has turned yellow.',
+  )
+  expect(await image()).toBe(scene)
+  await expect(page).toHaveURL(/model=fables/)
+  await picker.selectOption('worlds')
+  await expect(story).toContainText('tiny shells')
+  expect(downloads).toEqual(['/almanac.bin', '/worlds.bin', '/fables.bin'])
+  await picker.selectOption('fables')
+  await page.reload()
+  await expect(picker).toHaveValue('fables')
+  await expect(story).toHaveText(
+    'Evening in Silt is a blue bruise the size of a peninsula. By morning it has turned yellow.',
+  )
   await picker.selectOption('almanac')
   await expect(story).toHaveText(text)
-  expect(downloads).toEqual(['/almanac.bin', '/worlds.bin'])
   await page.reload()
   await expect(story).toHaveText(text)
   await page.getByText('Next world →').click()

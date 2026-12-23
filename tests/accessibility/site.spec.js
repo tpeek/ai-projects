@@ -23,6 +23,9 @@ for (const path of pages) {
         await page.selectOption('#model', 'worlds')
         await expect(page.getByText('First line')).toBeEnabled()
         await scan('original model')
+        await page.selectOption('#model', 'fables')
+        await expect(page.getByText('First line')).toBeEnabled()
+        await scan('fables model')
       }
       if (path.includes('tiny-chat')) {
         await page.route('**/model.js', (r) =>

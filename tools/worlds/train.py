@@ -65,12 +65,19 @@ def world():
     return re.findall(r"\w+|[.]", opening + '. ' + ending + '.')
 
 
-entries = Path(__file__).with_name('almanac.txt').read_text().splitlines()
-
-
-def almanac():
+def paired(entries):
     opening, *tails = random.choice(entries).split('|')
-    text = (opening + ' ' + random.choice(tails) + '.').format(
+    template = opening + ' ' + random.choice(tails) + '.'
+    extra = {}
+    if args.fables:
+        extra = dict(
+            fruit=pick('pear|plum|peach|lemon|melon|fig|cherry|pomegranate'),
+            fruitPlural=pick('apples|plums|cherries|pears|lemons|figs|oranges|peaches'),
+            tree=pick('pine|willow|birch|cedar|maple|redwood|cherry tree'),
+            metal=pick('tin|copper|iron|silver|gold|brass|lead'),
+            device=pick('clock|radio|telephone|camera|typewriter|calculator|television'))
+    text = template.format(
+        **extra,
         water=pick('canal|river|lake|sea|reservoir|lagoon|bay|fjord'),
         room=pick('kitchen|hallway|attic|pantry|bedroom|ballroom|cellar'),
         action=pick('whistle|sing|sneeze|cry|laugh|speak|hum|shout'),
@@ -102,15 +109,21 @@ def almanac():
 
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--almanac', action='store_true')
-parser.add_argument('--width', type=int, default=56)
+styles = parser.add_mutually_exclusive_group()
+styles.add_argument('--almanac', action='store_true')
+styles.add_argument('--fables', action='store_true')
+parser.add_argument('--width', type=int, default=None)
 parser.add_argument('--output', type=Path, default=Path('public'))
 parser.add_argument('--single', action='store_true')
 args = parser.parse_args()
-D, T, H = args.width, 24 if args.single else 40, 4
+D, T, H = args.width or (72 if args.fables else 56), 24 if args.single else 40, 4
 assert D % H == 0
-sample = almanac if args.almanac else world
-corpus = [sample() for _ in range(24000)]
+if args.fables or args.almanac:
+    source = 'fables.txt' if args.fables else 'almanac.txt'
+    entries = Path(__file__).with_name(source).read_text().splitlines()
+    corpus = [paired(entries) for _ in range(48000 if args.fables else 24000)]
+else:
+    corpus = [world() for _ in range(24000)]
 if args.single:
     corpus = [row[:row.index('.')+1] for row in corpus]
 vocab = ['<pad>', '<start>', '<end>'] + sorted({w for row in corpus for w in row})
@@ -168,7 +181,7 @@ optimizer = optim.AdamW(learning_rate=0.002)
 grad = nn.value_and_grad(model, loss)
 validation = mx.array(rows[-256:])
 args.output.mkdir(parents=True, exist_ok=True)
-steps = 2400 if args.almanac else 1600
+steps = 3600 if args.fables else 2400 if args.almanac else 1600
 for step in range(steps+1):
     if step % 200 == 0:
         print(step, 'validation loss', loss(model, validation).item(), flush=True)
@@ -186,7 +199,7 @@ for block in model.blocks:
 binary = b''.join(np.asarray(w, dtype='<f4').tobytes() for w in weights)
 dictionary = (json.dumps(vocab, indent=2) + '\n').encode()
 assert len(binary) + len(dictionary) <= 1_500_000
-name = 'almanac' if args.almanac else 'worlds'
+name = 'fables' if args.fables else 'almanac' if args.almanac else 'worlds'
 (args.output / (name + '.bin')).write_bytes(binary)
 (args.output / (name + '.json')).write_bytes(dictionary)
 print(len(binary)//4, 'parameters;', len(binary)+len(dictionary), 'bytes')

@@ -6,6 +6,11 @@ const number = document.querySelector('#number')
 const canvas = document.querySelector('canvas')
 const picker = document.querySelector('#model')
 const models = new Map()
+const widths = new Map([
+  ['worlds', 56],
+  ['almanac', 56],
+  ['fables', 72],
+])
 let request = 0
 
 // A seeded landscape accompanies each permalink, independent of model sampling.
@@ -59,7 +64,11 @@ async function getModel(name) {
     if (!binary.ok || !dictionary.ok) throw new Error('Download failed')
     models.set(
       name,
-      makeGenerator(new Float32Array(await binary.arrayBuffer()), await dictionary.json()),
+      makeGenerator(
+        new Float32Array(await binary.arrayBuffer()),
+        await dictionary.json(),
+        widths.get(name),
+      ),
     )
   }
   return models.get(name)
@@ -70,10 +79,9 @@ async function show() {
   const url = new URL(location.href)
   const params = url.searchParams
   // Existing world links predate the picker and must keep their original text.
-  const name =
-    params.get('model') === 'worlds' || (!params.has('model') && params.has('world'))
-      ? 'worlds'
-      : 'almanac'
+  const requested = params.get('model')
+  const fallback = !params.has('model') && params.has('world') ? 'worlds' : 'almanac'
+  const name = widths.has(requested) ? requested : fallback
   picker.value = name
   let seed = Number(params.get('world'))
   if (!Number.isInteger(seed) || seed < 1 || seed > 4294967295) {

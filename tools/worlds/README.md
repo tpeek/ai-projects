@@ -47,3 +47,17 @@ Almanac uses 52 paired scenes in [almanac.txt](almanac.txt). Each line supplies 
 ```
 
 Across 200 seeds (the first 200 positive multiples of 2654435761 modulo 2³²), Almanac produced 126 distinct first three words versus 57 for Original. It produced 197 distinct first sentences versus 200 for Original. Both finished two sentences on every seed. The opening count measures variation in phrasing. Neither metric measures literary quality, and recognizable motifs recur.
+
+## Fables
+
+Fables draws on [92 paired premises](fables.txt) about folklore, family memories, strange laws and everyday rituals. Each has two possible endings. The trainer samples 48,000 examples, holds out 256 and trains for 3,600 updates at width 72. The exported model has 158,400 parameters. To reproduce it with the training environment above, run `"$runs/env/bin/python" tools/worlds/train.py --fables`. The other two models are unchanged.
+
+Run `node tools/worlds/variety.js` to compare the same 200 seeds using the browser sampler. The table counts distinct three-word openings, complete first sentences and endings. All three models completed both sentences for every seed.
+
+| Model    | Bytes including vocabulary | Openings | First sentences | Endings |
+| -------- | -------------------------: | -------: | --------------: | ------: |
+| Original |                    279,304 |       57 |             200 |     167 |
+| Almanac  |                    376,990 |      126 |             197 |     151 |
+| Fables   |                    645,168 |      138 |             193 |     146 |
+
+Fables varied the first few words most often in this sample, while reusing some complete lines more often. The model learns from a limited set of authored plots and can reproduce them closely. To compare tone, switch models with **Read on** expanded.
