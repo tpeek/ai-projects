@@ -4,7 +4,7 @@ Small AI experiments that run in your browser.
 
 ## [Tiny Chat](public/tiny-chat.html)
 
-Start the preview below and open Tiny Chat. The first message loads Transformers.js from jsDelivr and [SmolLM2 135M Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) from Hugging Face. A worker runs the quantized model using WebAssembly. The last two exchanges accompany each prompt. Messages stay in memory until you reload or choose New chat.
+Start the preview below and open Tiny Chat. The first message loads Transformers.js from jsDelivr and your selected model from Hugging Face. Choose [Veyra AI’s Veyra 30M](https://huggingface.co/veyra-ai/Veyra-30M-Instruct) (40 MB, experimental, prone to repetition) or [SmolLM2 135M Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) (137 MB). Sizes exclude the runtime and tokenizer. Switching keeps the conversation and loads the new model on the next send. A worker runs the quantized model using WebAssembly. Up to the last two exchanges accompany each prompt. Messages stay in memory until you reload or choose New chat.
 
 ## Development
 

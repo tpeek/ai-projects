@@ -5,7 +5,20 @@ const clear = document.querySelector('#clear')
 const messages = document.querySelector('#messages')
 const status = document.querySelector('#status')
 const history = []
+const picker = document.querySelector('#model')
+const hint = document.querySelector('#hint')
 let worker
+picker.onchange = () => {
+  worker?.terminate()
+  worker = null
+  hint.textContent =
+    picker.value === 'veyra'
+      ? 'Smallest download. Experimental replies can be repetitive or inaccurate.'
+      : 'Larger download. Better for conversation and follow-up questions.'
+  status.textContent = history.length
+    ? 'Model changed. Your conversation continues.'
+    : 'This tiny model can make mistakes.'
+}
 function bubble(role, text) {
   const p = document.createElement('p')
   p.className = role
@@ -16,6 +29,7 @@ function bubble(role, text) {
 function ready() {
   send.textContent = 'Send'
   input.readOnly = false
+  picker.disabled = false
   input.focus()
 }
 clear.onclick = () => {
@@ -45,9 +59,10 @@ form.onsubmit = (event) => {
   const question = bubble('user', content)
   const answer = bubble('assistant', '')
   input.readOnly = true
+  picker.disabled = true
   send.textContent = 'Stop'
   clear.disabled = false
-  status.textContent = worker ? 'Thinking…' : 'Loading SmolLM2…'
+  status.textContent = worker ? 'Thinking…' : 'Loading model…'
   form.scrollIntoView({ block: 'nearest' })
   function fail() {
     worker?.terminate()
@@ -76,7 +91,7 @@ form.onsubmit = (event) => {
         ready()
       }
     }
-    worker.postMessage([...history.slice(-4), prompt])
+    worker.postMessage({ model: picker.value, messages: [...history.slice(-4), prompt] })
   } catch {
     fail()
   }

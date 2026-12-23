@@ -24,6 +24,8 @@ for (const path of pages) {
             body: 'self.onmessage=()=>self.postMessage({failed:true})',
           }),
         )
+        await page.selectOption('select', 'smol')
+        await scan('larger model')
         await page.fill('input', 'hello')
         await page.click('button[type=submit]')
         await expect(page.getByRole('status')).toContainText('Couldn’t')

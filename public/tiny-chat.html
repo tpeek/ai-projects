@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tiny Chat · AI Projects</title>
-    <meta name="description" content="Chat with SmolLM2 in your browser." />
+    <meta name="description" content="Chat with a small language model in your browser." />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./chat.js"></script>
   </head>
@@ -15,8 +15,14 @@
       </header>
       <h1>Tiny Chat</h1>
       <p>
-        SmolLM2 runs on your device. First send downloads about 150 MB. Refreshing clears the chat.
+        Chat on your device. The first message downloads the selected model and a shared runtime.
       </p>
+      <label for="model">Model</label>
+      <select id="model" aria-describedby="hint">
+        <option value="veyra">Veyra 30M · 40 MB</option>
+        <option value="smol">SmolLM2 135M · 137 MB</option>
+      </select>
+      <p id="hint">Smallest download. Experimental replies can be repetitive or inaccurate.</p>
       <noscript>Enable JavaScript to chat.</noscript>
       <div role="log" aria-label="Conversation" id="messages"></div>
       <p role="status" id="status">This tiny model can make mistakes.</p>
