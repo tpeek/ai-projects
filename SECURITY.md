@@ -1,6 +1,6 @@
 # Security
 
-[Report a vulnerability privately](https://github.com/tpeek/web-starter/security/advisories/new).
+[Report a vulnerability privately](https://github.com/tpeek/ai-projects/security/advisories/new).
 If the form is unavailable, contact the repository owner privately. Omit sensitive data from public issues.
 
 ## Repository controls
@@ -18,7 +18,7 @@ High and critical npm advisories fail the Node job.
 
 ## Local policy
 
-The [preview headers](tools/headers.js) restrict scripts and styles to the same origin,
+The [preview headers](tools/headers.js) allow jsDelivr scripts, WebAssembly and Hugging Face downloads,
 block embedded objects and framing, and disable unused device permissions.
 Review policy changes when adding integrations. Keep secrets outside public/.
 Preview headers apply only to the local server. Treat browser reports as potentially sensitive.

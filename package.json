@@ -1,5 +1,5 @@
 {
-  "name": "web-starter",
+  "name": "ai-projects",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,7 +7,6 @@
     "test": "node --test tests/unit/*.test.js",
     "browser": "playwright test",
     "audit": "npm audit --audit-level=high",
-    "init": "node tools/init.js",
     "lint": "eslint . && stylelint \"public/**/*.css\" && html-validate \"public/**/*.html\" && prettier --check .",
     "format": "prettier --write .",
     "coverage": "node --experimental-test-coverage --test-coverage-include=\"tools/*.js\" --test tests/unit/*.test.js",
@@ -30,5 +29,6 @@
   },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
-  }
+  },
+  "description": "Small AI experiments that run in your browser."
 }

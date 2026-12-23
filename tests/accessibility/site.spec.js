@@ -17,6 +17,18 @@ for (const path of pages) {
           .toBe(true)
       }
       await scan('initial')
+      if (path.includes('tiny-chat')) {
+        await page.route('**/model.js', (r) =>
+          r.fulfill({
+            contentType: 'text/javascript',
+            body: 'self.onmessage=()=>self.postMessage({failed:true})',
+          }),
+        )
+        await page.fill('input', 'hello')
+        await page.click('button[type=submit]')
+        await expect(page.getByRole('status')).toContainText('Couldn’t')
+        await scan('load error')
+      }
       for (const item of await page.locator('details > summary:visible').all()) {
         await item.click()
         await scan('toggled')
