@@ -1,0 +1,34 @@
+{
+  "name": "web-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.js",
+    "test": "node --test tests/unit/*.test.js",
+    "browser": "playwright test",
+    "audit": "npm audit --audit-level=high",
+    "init": "node tools/init.js",
+    "lint": "eslint . && stylelint \"public/**/*.css\" && html-validate \"public/**/*.html\" && prettier --check .",
+    "format": "prettier --write .",
+    "coverage": "node --experimental-test-coverage --test-coverage-include=\"tools/*.js\" --test tests/unit/*.test.js",
+    "test:e2e": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:a11y": "playwright test --project=axe-320 --project=axe-1280",
+    "test:visual": "playwright test --config=visual.config.js",
+    "check": "npm run lint && npm run coverage && npm run audit && npm run browser",
+    "github:setup": "node tools/github-setup.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "html-validate": "11.28.0",
+    "prettier": "3.10.3",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light dark;
+  background: #fff;
+  color: #182420;
+  font:
+    100%/1.6 system-ui,
+    sans-serif;
+
+  --accent: #235646;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    background: #141c19;
+    color: #f5faf8;
+
+    --accent: #97eacb;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 40rem;
+  margin: 15vh auto;
+  padding: 0 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+details {
+  margin-top: 2rem;
+  border-block: 1px solid;
+}
+
+summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details[open] p {
+    animation: reveal 160ms ease-out;
+  }
+
+  @keyframes reveal {
+    from {
+      transform: translateY(0.25rem);
+    }
+  }
+}
