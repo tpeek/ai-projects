@@ -58,7 +58,7 @@ export function makeGenerator(weights, vocab, width = 56, context = 40) {
   }))
   if (offset !== weights.length) throw new Error('Incomplete model')
 
-  return function generate(seed, limit = 2) {
+  return function generate(seed, limit = 2, temperature = 1) {
     let sentences = 0
     const caches = blocks.map(() => [])
     const text = []
@@ -79,7 +79,9 @@ export function makeGenerator(weights, vocab, width = 56, context = 40) {
       const logits = linear(words, norm(x))
       // Drop the long tail of unlikely words before sampling.
       const cutoff = Math.max(...logits) - 4
-      const probabilities = softmax(logits.map((v, i) => (i < 2 || v < cutoff ? -Infinity : v)))
+      const probabilities = softmax(
+        logits.map((v, i) => (i < 2 || v < cutoff ? -Infinity : v / temperature)),
+      )
       seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
       let draw = seed / 4294967296
       token = probabilities.findIndex((p) => (draw -= p) < 0)

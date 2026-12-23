@@ -3,3 +3,4 @@ playwright-report
 test-results
 coverage
 .visual
+/tools/worlds/fables2/models/vocab.json

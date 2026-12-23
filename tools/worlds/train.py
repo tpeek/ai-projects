@@ -114,6 +114,7 @@ styles.add_argument('--almanac', action='store_true')
 styles.add_argument('--fables', action='store_true')
 parser.add_argument('--width', type=int, default=None)
 parser.add_argument('--output', type=Path, default=None)
+parser.add_argument('--dump-corpus', type=Path, help='Write the training split without training')
 parser.add_argument('--single', action='store_true')
 args = parser.parse_args()
 if args.output is None:
@@ -128,6 +129,10 @@ else:
     corpus = [world() for _ in range(24000)]
 if args.single:
     corpus = [row[:row.index('.')+1] for row in corpus]
+if args.dump_corpus:
+    lines = [' '.join(row).replace(' .', '.') for row in corpus[:-256]]
+    args.dump_corpus.write_text('\n'.join(lines)+'\n')
+    raise SystemExit
 vocab = ['<pad>', '<start>', '<end>'] + sorted({w for row in corpus for w in row})
 ids = {w: i for i, w in enumerate(vocab)}
 rows = np.zeros((len(corpus), T + 1), dtype=np.int32)

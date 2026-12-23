@@ -59,3 +59,7 @@ Run `node tools/worlds/variety.js` to compare the same 200 seeds using the brows
 | Fables   |                    645,168 |      138 |             193 |     146 |
 
 Fables varied the first few words most often in this sample, while reusing some complete lines more often. The model learns from a limited set of authored plots and can reproduce them closely. The comparison command prints sample stories from all three models.
+
+## Fables 2
+
+See the [training run and evaluation](fables2/README.md) for two experimental int8 models, the expanded source material and the 10,000-world comparisons. Only the original Fables model is in the public reader.
