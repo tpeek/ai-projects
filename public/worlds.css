@@ -13,6 +13,8 @@ footer {
 }
 
 #number {
+  min-inline-size: min(10.5em, 100%);
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
@@ -27,7 +29,7 @@ canvas {
   font:
     1.6rem/1.45 Georgia,
     serif;
-  margin: 0 0 1.5rem;
+  margin: 1.5rem 0 0;
 }
 
 .actions {

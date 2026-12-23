@@ -52,3 +52,29 @@ test('switch models without losing the landscape, story length or permalink', as
   await expect(picker).toHaveValue('almanac')
   await expect(page.getByText('Read on')).toBeEnabled()
 })
+
+for (const width of [320, 1280]) {
+  test('story length keeps controls in place at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/tiny-worlds.html?model=almanac&world=2654435761')
+    const more = page.locator('#more')
+    const next = page.locator('#next')
+    const story = page.getByRole('status')
+    await expect(more).toBeEnabled()
+    const positions = () =>
+      page.locator('.actions button').evaluateAll((buttons) =>
+        buttons.map((button) => {
+          const { x, y } = button.getBoundingClientRect()
+          return [x, y]
+        }),
+      )
+    const initial = await positions()
+    const first = await story.boundingBox()
+    await more.click()
+    expect((await story.boundingBox()).height).toBeGreaterThan(first.height)
+    expect(await positions()).toEqual(initial)
+    await next.click()
+    await expect(more).toHaveText('Read on')
+    expect(await positions()).toEqual(initial)
+  })
+}
