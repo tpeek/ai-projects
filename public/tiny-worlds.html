@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiny Worlds · AI Projects</title>
+    <meta
+      name="description"
+      content="A tiny language model invents imaginary places in your browser."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./worlds.css" />
+    <script type="module" src="./reader.js"></script>
+  </head>
+  <body>
+    <main>
+      <header><a href="./">← AI Projects</a></header>
+      <h1>Tiny Worlds</h1>
+      <form>
+        <label for="number">World</label>
+        <input
+          id="number"
+          name="world"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          aria-describedby="error"
+        />
+        <button type="submit">Go</button>
+      </form>
+      <p id="error" role="alert"></p>
+      <canvas width="1280" height="450" aria-hidden="true"></canvas>
+      <div class="actions">
+        <button type="button" id="next" disabled>Next world →</button>
+        <button type="button" id="more" disabled>Read on</button>
+      </div>
+      <p role="status" id="story">Finding a world…</p>
+      <noscript>Enable JavaScript to generate a world on this device.</noscript>
+      <details>
+        <summary>About Tiny Worlds</summary>
+        <p>
+          How small can a storyteller be? Fables 2 Small fits in 318 KB and writes two-sentence
+          stories right in your browser.
+        </p>
+        <p>
+          Like the large language models (LLMs) behind chatbots, Fables builds a sentence by
+          predicting what might come next. General-purpose LLMs learn from many kinds of text.
+          Fables learned just one form of writing. We trained it on a Mac using a million variations
+          on 1,000 story ideas.
+        </p>
+        <p>
+          Your world number guides the choice of each word. A separate drawing program uses the same
+          number to paint the landscape.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>
