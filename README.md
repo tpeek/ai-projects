@@ -24,26 +24,11 @@ The local server supports nested directory indexes, scripts,
 styles, images, fonts, media and JSON. Use external scripts and styles under
 the [sample security policy](tools/headers.js).
 
-## Google Search Console for public sites
+## Search and traffic
 
-Skip this for private projects and previews. Once the production URL is stable:
+The [Search Console property](https://search.google.com/search-console?resource_id=https%3A%2F%2Fai.tylerpeek.com%2F) covers `https://ai.tylerpeek.com/`. Keep the verification tag on the homepage. Add each new public page’s canonical URL to the [sitemap](https://ai.tylerpeek.com/sitemap.xml). All world numbers share the Tiny Worlds canonical URL.
 
-1. Add a URL-prefix property in [Search Console](https://search.google.com/search-console/).
-   Include HTTPS and the full deployment path, such as `https://owner.github.io/project/`.
-2. Choose [HTML tag verification](https://support.google.com/webmasters/answer/9008080).
-   Copy the tag Google provides for this property into the `<head>` of `public/index.html`.
-   Deploy, confirm the tag appears in the live page source, then click **Verify**.
-   Keep it in place. Never copy a tag from a different project.
-3. Create `public/sitemap.xml` with [absolute canonical URLs](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
-   for public pages. Deploy it and confirm the production URL returns HTTP 200 and XML.
-   In **Sitemaps**, enter `sitemap.xml` after the displayed prefix and submit once.
-4. Check [the report](https://support.google.com/webmasters/answer/7451001) for **Success**,
-   the last read date and discovered pages. If Google reports **Couldn't fetch**, run
-   **URL Inspection → Test live URL** on the full sitemap URL and check crawl access
-   and page fetch. Inspect individual page URLs separately to confirm indexing.
-
-Update the sitemap when public URLs change. Record the production property and sitemap
-in this README so maintainers can find them.
+[GoatCounter](https://tpeek-ai.goatcounter.com/) counts one view per top-level production page load. The image request sends the canonical path and a random cache buster without a referrer. Chat messages, model choices and world numbers stay out of analytics. Previews, embedded pages, Global Privacy Control and Do Not Track are excluded.
 
 ## Verification
 
