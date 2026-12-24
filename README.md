@@ -1,16 +1,16 @@
 # AI Projects
 
-Small AI experiments that run in your browser.
+[Open AI Projects](https://tpeek.github.io/ai-projects/) to try small AI experiments in your browser.
 
-## [Tiny Worlds](public/tiny-worlds.html)
+## [Tiny Worlds](https://tpeek.github.io/ai-projects/tiny-worlds.html)
 
 Enter a number from 1 to 4,294,967,295 and press **Go** or Enter. **Next world** checks both lines and skips the last 100 distinct world numbers, familiar premises and repeated endings. This browser saves a rolling history locally. If storage is unavailable, the current tab keeps its own history until reload.
 
 Fables 2 Small (318 KB) runs on your device. A bookmark or direct lookup always bypasses the filter. World numbers from earlier models keep their landscape but now use Fables 2 Small for the story. See the [training run and measurements](tools/worlds/fables2/README.md).
 
-## [Tiny Chat](public/tiny-chat.html)
+## [Tiny Chat](https://tpeek.github.io/ai-projects/tiny-chat.html)
 
-Start the preview below and open Tiny Chat. The first message loads Transformers.js from jsDelivr and your selected model from Hugging Face. Choose [Veyra AI’s Veyra 30M](https://huggingface.co/veyra-ai/Veyra-30M-Instruct) (40 MB, experimental, prone to repetition) or [SmolLM2 135M Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) (137 MB). Sizes exclude the runtime and tokenizer. Switching keeps the conversation and loads the new model on the next send. A worker runs the quantized model using WebAssembly. Up to the last two exchanges accompany each prompt. Messages stay in memory until you reload or choose New chat.
+The first message loads Transformers.js from jsDelivr and your selected model from Hugging Face. Choose [Veyra AI’s Veyra 30M](https://huggingface.co/veyra-ai/Veyra-30M-Instruct) (40 MB, experimental, prone to repetition) or [SmolLM2 135M Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) (137 MB). Sizes exclude the runtime and tokenizer. Switching keeps the conversation and loads the new model on the next send. A worker runs the quantized model using WebAssembly. Up to the last two exchanges accompany each prompt. Messages stay in memory until you reload or choose New chat.
 
 ## Development
 
@@ -19,7 +19,8 @@ Use Node 22.22.2 (or a version matching the engines field in package.json). Inst
 Run `npm run dev` and open [the preview](http://127.0.0.1:48312). Override
 the preview and test ports independently with PORT and TEST_PORT.
 
-Edit public/ directly. The server supports nested directory indexes, scripts,
+Edit `public/` directly. GitHub Pages publishes only this directory on each push to `main`.
+The local server supports nested directory indexes, scripts,
 styles, images, fonts, media and JSON. Use external scripts and styles under
 the [sample security policy](tools/headers.js).
 
