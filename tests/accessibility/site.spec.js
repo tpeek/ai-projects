@@ -17,6 +17,13 @@ for (const path of pages) {
           .toBe(true)
       }
       await scan('initial')
+      if (path.includes('tiny-worlds')) {
+        await page.getByText('Read on').click()
+        await scan('two sentences')
+        await page.fill('#number', '0')
+        await page.getByText('Go', { exact: true }).click()
+        await scan('invalid world')
+      }
       if (path.includes('tiny-chat')) {
         await page.route('**/model.js', (r) =>
           r.fulfill({
@@ -24,6 +31,8 @@ for (const path of pages) {
             body: 'self.onmessage=()=>self.postMessage({failed:true})',
           }),
         )
+        await page.selectOption('select', 'smol')
+        await scan('larger model')
         await page.fill('input', 'hello')
         await page.click('button[type=submit]')
         await expect(page.getByRole('status')).toContainText('Couldn’t')

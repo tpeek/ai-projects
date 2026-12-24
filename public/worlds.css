@@ -1,0 +1,58 @@
+main {
+  margin: 5vh auto;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+form {
+  margin-top: 1rem;
+  justify-content: flex-start;
+}
+
+#number {
+  font-variant-numeric: tabular-nums;
+  flex: 0 1 11ch;
+}
+
+#error:empty {
+  margin: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-radius: 1rem;
+}
+
+#story {
+  font:
+    1.6rem/1.45 Georgia,
+    serif;
+  margin: 1.5rem 0 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+#next {
+  color: Canvas;
+  background: var(--accent);
+}
+
+details {
+  margin-top: 2rem;
+  border-top: 1px solid var(--accent);
+}
+
+summary {
+  padding: 0.8rem 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}

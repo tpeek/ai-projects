@@ -29,6 +29,7 @@ const types = {
   webm: 'video/webm',
   mp3: 'audio/mpeg',
   wav: 'audio/wav',
+  bin: 'application/octet-stream',
   wasm: 'application/wasm',
 }
 

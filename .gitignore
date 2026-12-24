@@ -5,3 +5,7 @@ playwright-report/
 .env*
 coverage/
 .visual/
+
+# Local Python training caches
+__pycache__/
+.ruff_cache/
