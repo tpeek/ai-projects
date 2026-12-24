@@ -1,22 +1,10 @@
-# Web Starter
+# AI Projects
 
-A static website template with a native HTML example and no runtime dependencies.
+Small AI experiments that run in your browser.
 
-## Start a project
+## [Tiny Chat](public/tiny-chat.html)
 
-Choose **Use this template** on [GitHub](https://github.com/tpeek/web-starter).
-Clone the new repository, use the Node version in .nvmrc, and run these commands in a clean checkout.
-
-```sh
-npm ci --ignore-scripts
-npm run init -- my-site "My Site" "An introduction to my site."
-git diff
-```
-
-The one-time initializer updates package metadata, the lockfile, page and README.
-It removes the example disclosure, its tests and the initializer itself.
-Commit the result in the new project. To work locally first, export the committed
-files with `git archive HEAD` into an empty directory and make an initial Git commit there.
+Start the preview below and open Tiny Chat. The first message loads Transformers.js from jsDelivr and [SmolLM2 135M Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) from Hugging Face. A worker runs the quantized model using WebAssembly. The last two exchanges accompany each prompt. Messages stay in memory until you reload or choose New chat.
 
 ## Development
 

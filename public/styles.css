@@ -36,31 +36,115 @@ h1 {
   margin: 0;
 }
 
-details {
-  margin-top: 2rem;
-  border-block: 1px solid;
-}
-
-summary {
-  color: var(--accent);
-  cursor: pointer;
-  font-weight: 600;
-  padding-block: 1rem;
-}
-
 :focus-visible {
   outline: 3px solid currentcolor;
   outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  details[open] p {
-    animation: reveal 160ms ease-out;
-  }
+a {
+  color: var(--accent);
+}
 
-  @keyframes reveal {
-    from {
-      transform: translateY(0.25rem);
-    }
-  }
+.project,
+header,
+form {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.project {
+  margin-top: 3rem;
+  border-block: 1px solid;
+  padding: 1.5rem 0;
+  text-decoration: none;
+}
+
+.project strong {
+  font-size: 1.4rem;
+}
+
+.icon,
+button[type='submit'] {
+  background: var(--accent);
+  color: Canvas;
+  border-radius: 1rem;
+}
+
+.icon {
+  white-space: nowrap;
+  padding: 1rem;
+  letter-spacing: 0.15em;
+  border-bottom-left-radius: 0;
+}
+
+.chat {
+  margin: 4vh auto;
+}
+
+header {
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+button,
+input {
+  font: inherit;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 1rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+}
+
+form {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#messages {
+  min-height: 20vh;
+}
+
+#messages p {
+  white-space: pre-wrap;
+  max-width: 85%;
+  width: fit-content;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+#messages .user {
+  margin-left: auto;
+  background: var(--accent);
+  color: Canvas;
+}
+
+#status {
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+button:focus-visible {
+  outline-color: var(--accent);
+}
+
+.project:hover strong {
+  text-decoration: underline;
 }
