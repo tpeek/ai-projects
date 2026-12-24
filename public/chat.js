@@ -7,14 +7,19 @@ const status = document.querySelector('#status')
 const history = []
 const picker = document.querySelector('#model')
 const hint = document.querySelector('#hint')
+const hints = {
+  veyra: hint.textContent,
+  supra: 'A small alternative for short instructions. Replies can be unreliable.',
+  smol: 'Try short questions and follow-ups with a mid-sized download.',
+  smol360: 'A larger version of SmolLM2. Uses more memory than the 135M model.',
+  qwen: 'Largest download. Try questions in different languages.',
+}
+hint.textContent = hints[picker.value]
 let worker
 picker.onchange = () => {
   worker?.terminate()
   worker = null
-  hint.textContent =
-    picker.value === 'veyra'
-      ? 'Smallest download. Experimental replies can be repetitive or inaccurate.'
-      : 'Larger download. Better for conversation and follow-up questions.'
+  hint.textContent = hints[picker.value]
   status.textContent = history.length
     ? 'Model changed. Your conversation continues.'
     : 'This tiny model can make mistakes.'
