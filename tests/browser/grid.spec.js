@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test'
 
+test('the coffee link points to Tyler’s Ko-fi page', async ({ page }) => {
+  await page.goto('/')
+  const coffee = page.getByRole('link', { name: 'Buy me a coffee' })
+  await expect(coffee).toBeVisible()
+  await expect(coffee).toHaveAttribute('href', 'https://ko-fi.com/tpeek')
+})
+
 test('filter cards by title or description, then clear the search', async ({ page }) => {
   await page.goto('/')
   const input = page.getByRole('searchbox')
