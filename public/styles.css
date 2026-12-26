@@ -45,7 +45,6 @@ a {
   color: var(--accent);
 }
 
-.project,
 header,
 form {
   display: flex;
@@ -54,29 +53,10 @@ form {
   justify-content: space-between;
 }
 
-.project {
-  margin-top: 3rem;
-  border-block: 1px solid;
-  padding: 1.5rem 0;
-  text-decoration: none;
-}
-
-.project strong {
-  font-size: 1.4rem;
-}
-
-.icon,
 button[type='submit'] {
   background: var(--accent);
   color: Canvas;
   border-radius: 1rem;
-}
-
-.icon {
-  white-space: nowrap;
-  padding: 1rem;
-  letter-spacing: 0.15em;
-  border-bottom-left-radius: 0;
 }
 
 .chat {
@@ -146,10 +126,6 @@ button:focus-visible {
   outline-color: var(--accent);
 }
 
-.project:hover strong {
-  text-decoration: underline;
-}
-
 select {
   width: 100%;
   margin-top: 0.35rem;
@@ -162,18 +138,4 @@ label {
 #hint {
   margin-top: 0.4rem;
   font-size: 0.9rem;
-}
-
-.project + .project {
-  margin-top: 0;
-  border-top: 0;
-}
-
-.project > span:nth-child(2) {
-  flex: 1;
-}
-
-.project .icon {
-  min-width: 1.8rem;
-  text-align: center;
 }
