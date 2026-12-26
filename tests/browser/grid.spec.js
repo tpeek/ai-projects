@@ -1,0 +1,31 @@
+import { test, expect } from '@playwright/test'
+
+test('filter cards by title or description, then clear the search', async ({ page }) => {
+  await page.goto('/')
+  const input = page.getByRole('searchbox')
+  const cards = page.locator('.gallery a:visible')
+  await input.fill('  TINY CHAT  ')
+  await expect(cards).toHaveCount(1)
+  await expect(cards).toContainText('Tiny Chat')
+  await input.fill('language models')
+  await expect(cards).toHaveCount(1)
+  await expect(page.getByRole('status')).toHaveText('1 project')
+  await input.fill('no such project')
+  await expect(cards).toHaveCount(0)
+  await expect(page.getByRole('status')).toContainText('No projects found')
+  await input.clear()
+  await expect(cards).toHaveCount(2)
+})
+
+test('theme follows the system and remembers a manual override', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  const toggle = page.getByRole('button', { name: 'Dark mode' })
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await toggle.press('Space')
+  await page.reload()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await toggle.click()
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+})

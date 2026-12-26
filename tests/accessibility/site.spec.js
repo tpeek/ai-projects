@@ -38,6 +38,11 @@ for (const path of pages) {
         await expect(page.getByRole('status')).toContainText('Couldn’t')
         await scan('load error')
       }
+      if (path === '/') {
+        await page.getByRole('button', { name: 'Dark mode' }).click()
+        await page.getByRole('searchbox').fill('no matches')
+        await scan('empty grid after toggling dark mode')
+      }
       for (const item of await page.locator('details > summary:visible').all()) {
         await item.click()
         await scan('toggled')

@@ -8,23 +8,85 @@
     <script defer src="./analytics.js"></script>
     <title>AI Projects</title>
     <meta name="description" content="Small AI experiments that run in your browser." />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./grid.css" />
+    <script src="theme.js"></script>
+    <script defer src="filter.js"></script>
   </head>
   <body>
     <main>
-      <h1>AI Projects</h1>
-      <p>Small AI experiments that run in your browser.</p>
-      <a class="project" href="./tiny-worlds.html"
-        ><span class="icon" aria-hidden="true">◒</span
-        ><span
-          ><strong>Tiny Worlds</strong><br />Visit an imaginary place, one sentence at a time.</span
-        ><span aria-hidden="true">↗</span></a
-      >
-      <a class="project" href="./tiny-chat.html"
-        ><span class="icon" aria-hidden="true">•••</span
-        ><span><strong>Tiny Chat</strong><br />Try five small language models on your device.</span
-        ><span aria-hidden="true">↗</span></a
-      >
+      <div class="masthead">
+        <div>
+          <h1>AI Projects</h1>
+          <p>Small AI experiments that run in your browser.</p>
+        </div>
+        <div class="tools">
+          <label hidden id="filter">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <input
+              id="search"
+              type="search"
+              aria-label="Search AI projects"
+              placeholder="Search AI projects"
+            />
+          </label>
+          <button type="button" id="theme" aria-label="Change theme" hidden>
+            <svg class="moon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z" />
+            </svg>
+            <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p id="results" role="status"></p>
+      <section id="projects" class="gallery" aria-label="AI projects">
+        <a class="project" href="./tiny-worlds.html">
+          <img class="preview" src="tiny-worlds.png" alt="" />
+          <h2 class="card-title">Tiny Worlds</h2>
+          <p>Visit an imaginary place, one sentence at a time.</p></a
+        >
+        <a class="project" href="./tiny-chat.html">
+          <svg class="preview" aria-hidden="true" viewBox="0 0 640 360">
+            <rect width="640" height="360" fill="#b3dece" />
+            <g stroke="#143e38" stroke-width="7" stroke-linejoin="round">
+              <path
+                fill="#fff9e8"
+                d="M178 74h188a28 28 0 0 1 28 28v68a28 28 0 0 1-28 28H226l-44 34v-34h-4a28 28 0 0 1-28-28v-68a28 28 0 0 1 28-28Z"
+              />
+              <path stroke-linecap="round" d="M194 119h150m-150 31h71" />
+              <path
+                fill="#236653"
+                d="M326 152h137a28 28 0 0 1 28 28v58a28 28 0 0 1-28 28h-6v34l-44-34h-87a28 28 0 0 1-28-28v-58a28 28 0 0 1 28-28Z"
+              />
+            </g>
+            <g fill="#fff9e8">
+              <circle cx="356" cy="210" r="10" />
+              <circle cx="394" cy="210" r="10" />
+              <circle cx="432" cy="210" r="10" />
+            </g>
+            <path
+              fill="#ffda75"
+              stroke="#143e38"
+              stroke-width="5"
+              stroke-linejoin="round"
+              d="m473 53 9 27 27 9-27 9-9 27-9-27-27-9 27-9ZM227 225l6 18 18 6-18 6-6 18-6-18-18-6 18-6Z"
+            />
+          </svg>
+          <h2 class="card-title">Tiny Chat</h2>
+          <p>Try five small language models on your device.</p></a
+        >
+      </section>
     </main>
+    <footer>
+      <a href="https://tylerpeek.com/projects/">Other projects</a>
+      <a href="https://github.com/tpeek/ai-projects">GitHub</a>
+    </footer>
   </body>
 </html>
