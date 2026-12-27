@@ -60,3 +60,13 @@ test('a dated performance can pause, seek and replay', async ({ page }) => {
   await page.locator('summary').click()
   await expect(page.locator('[aria-current=page]')).toContainText('Between Two Ticks')
 })
+
+test('Reddit Pulse has one weekly destination', async ({ page }) => {
+  await page.goto('/ai-pulse.html')
+  const link = page.locator('#reddit-pulse a')
+  await expect(link).toHaveCount(1)
+  await expect(link).toHaveAttribute(
+    'href',
+    /^https:\/\/www\.reddit\.com\/r\/[\w+]+\/(comments\/[a-z0-9]+\/|top\/\?t=week&limit=1)$/,
+  )
+})
