@@ -16,7 +16,7 @@ self.postMessage({done:true})
   const picker = page.getByRole('combobox')
   await expect(picker).toHaveValue('falcon')
   await expect(page.getByRole('main')).toContainText(
-    'is built using Falcon LLM technology from the Technology Innovation Institute',
+    'is built using artificial intelligence technology from the Technology Innovation Institute',
   )
   for (const n of [1, 3]) {
     await input.fill('Hello')
