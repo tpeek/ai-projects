@@ -21,7 +21,7 @@ test('filter cards by title or description, then clear the search', async ({ pag
   await expect(cards).toHaveCount(0)
   await expect(page.getByRole('status')).toContainText('No projects found')
   await input.clear()
-  await expect(cards).toHaveCount(2)
+  await expect(cards).toHaveCount(3)
 })
 
 test('theme follows the system and remembers a manual override', async ({ page }) => {
@@ -35,4 +35,14 @@ test('theme follows the system and remembers a manual override', async ({ page }
   await toggle.click()
   await page.emulateMedia({ colorScheme: 'light' })
   await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('open AI Pulse and compare the two rankings', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('searchbox').fill('pulse')
+  await page.getByRole('link', { name: /AI Pulse/ }).click()
+  await expect(page.locator('ol li')).toHaveCount(5)
+  await expect(page.locator('.clock a')).toHaveAttribute('href', 'https://www.singularityclock.ai/')
+  await page.locator('summary').click()
+  await expect(page.locator('details p')).toBeVisible()
 })

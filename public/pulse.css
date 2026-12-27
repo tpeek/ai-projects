@@ -1,0 +1,177 @@
+.tools,
+.heading,
+:where(ul) li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.tools {
+  padding-top: 1.6rem;
+}
+
+main {
+  padding-top: 2rem;
+}
+
+.heading {
+  align-items: baseline;
+  margin-bottom: 2rem;
+}
+
+.layout,
+.rail {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  min-width: 0;
+}
+
+.brief {
+  background: #ffdfc9;
+  color: #331e19;
+  border-color: transparent;
+}
+
+.brief p {
+  color: inherit;
+  font-size: 1.1rem;
+}
+
+.brief h2 {
+  margin: 0.75rem 0;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  line-height: 1.08;
+}
+
+.label {
+  font: bold 0.8rem/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.brief .label {
+  color: #992f14;
+}
+
+.clock {
+  background: #191729 url('orbit.svg') right -8rem top -1rem / 22rem auto no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: end;
+  gap: 0.6rem;
+}
+
+.clock h2,
+.clock strong {
+  background: #191729;
+  padding-right: 0.4rem;
+}
+
+.clock strong {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  color: #ffdc88;
+}
+
+.clock p {
+  color: #f8ecff;
+  background: #191729;
+}
+
+.rail {
+  min-width: 0;
+}
+
+.rail p,
+.heading p {
+  font-size: 0.92rem;
+  margin-top: 0.5rem;
+}
+
+article {
+  padding: 1.5rem 0;
+}
+
+article + article,
+li,
+details {
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.38rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 0.45rem 0;
+}
+
+h3 a,
+li a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ol,
+ul {
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+ol {
+  padding-left: 1.5rem;
+}
+
+li {
+  padding: 0.6rem 0;
+}
+
+small,
+li::marker {
+  color: var(--muted);
+}
+
+b {
+  float: right;
+  color: var(--accent);
+}
+
+summary {
+  cursor: pointer;
+  padding-top: 1rem;
+  font-weight: 600;
+}
+
+@media (width <= 52rem) {
+  .layout {
+    grid-template-columns: 100%;
+  }
+
+  .clock {
+    min-height: 18rem;
+  }
+}
+
+.clock a:hover {
+  color: #ffdc88;
+}
