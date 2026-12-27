@@ -12,14 +12,13 @@ Fables 2 Small (318 KB) runs on your device. A bookmark or direct lookup always 
 
 Your first message loads Transformers.js from jsDelivr and the selected model from Hugging Face. Only the selected model downloads. These rounded sizes cover the quantized ONNX weights, excluding the runtime and tokenizer.
 
-| Model                                                                            | Download |
-| -------------------------------------------------------------------------------- | -------: |
-| [Supra 50M](https://huggingface.co/av-codes/Supra-50M-Instruct-ONNX)             |    53 MB |
-| [SmolLM2 135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct)       |   137 MB |
-| [SmolLM2 360M](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct)       |   365 MB |
-| [Qwen2.5 0.5B](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct-ONNX) |   512 MB |
+| Model                                                                      | Download |
+| -------------------------------------------------------------------------- | -------: |
+| [Supra 50M](https://huggingface.co/av-codes/Supra-50M-Instruct-ONNX)       |    53 MB |
+| [SmolLM2 135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) |   137 MB |
+| [SmolLM2 360M](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) |   365 MB |
 
-All four models run locally in a WebAssembly worker. Switching models releases the previous worker and keeps the conversation. Up to two recent exchanges accompany each prompt, subject to the model’s context limit. Choose **New chat** to clear the conversation before comparing replies. Small models can confidently give incorrect answers even to simple questions.
+All three models run locally in a WebAssembly worker. Switching models releases the previous worker and keeps the conversation. Up to two recent exchanges accompany each prompt, subject to the model’s context limit. Choose **New chat** to clear the conversation before comparing replies. Small models can confidently give incorrect answers even to simple questions.
 
 ## Development
 

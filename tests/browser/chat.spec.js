@@ -20,8 +20,8 @@ self.postMessage({done:true})
     await input.press('Enter')
     await expect(page.getByRole('log')).toContainText('supra Messages ' + n)
   }
-  await expect(picker.locator('option')).toHaveCount(4)
-  for (const model of ['smol', 'smol360', 'qwen', 'supra']) {
+  await expect(picker.locator('option')).toHaveCount(3)
+  for (const model of ['smol', 'smol360', 'supra']) {
     const previous = await page.locator('#hint').textContent()
     await picker.selectOption(model)
     await expect(page.locator('#hint')).not.toHaveText(previous)

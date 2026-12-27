@@ -9,7 +9,6 @@ const models = {
   supra: ['av-codes/Supra-50M-Instruct-ONNX', '128c407cb55459c790d9c0b6787cf3df7f1ebfd9'],
   smol: ['HuggingFaceTB/SmolLM2-135M-Instruct', '12fd25f77366fa6b3b4b768ec3050bf629380bac'],
   smol360: ['HuggingFaceTB/SmolLM2-360M-Instruct', 'a10cc1512eabd3dde888204e902eca88bddb4951'],
-  qwen: ['onnx-community/Qwen2.5-0.5B-Instruct-ONNX', 'aaabb83c90b732de9a0b4408002d099d92969cd1'],
 }
 
 let generate
