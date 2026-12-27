@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { test, expect } from '@playwright/test'
 test('local chat, follow-up, stop and reset', async ({ page }) => {
   await page.route('**/model.js', (route) =>
@@ -36,4 +37,31 @@ self.postMessage({done:true})
   await expect(input).toHaveValue('wait')
   await page.getByText('New chat').click()
   await expect(page.getByRole('log')).toBeEmpty()
+})
+
+test('only Supra uses a repetition penalty', async ({ page }) => {
+  const source = await readFile('public/model.js', 'utf8')
+  const library = /import \{[^}]*\} from 'https:[^']*'/
+  expect(source).toMatch(library)
+  // Replace the remote library with a stub that replies with the generation settings.
+  const stub = `const env = { backends: { onnx: { wasm: {} } } }
+class TextStreamer { constructor(tokenizer, options) { this.write = options.callback_function } }
+const pipeline = async () => Object.assign(
+  async (messages, options) => options.streamer.write('Penalty ' + options.repetition_penalty),
+  { tokenizer: { apply_chat_template: () => [] } },
+)`
+  await page.route('**/model.js', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: source.replace(library, () => stub) }),
+  )
+  await page.goto('/tiny-chat.html')
+  for (const [model, penalty] of [
+    ['supra', '1.1'],
+    ['smol', '1'],
+  ]) {
+    await page.getByRole('combobox').selectOption(model)
+    await page.getByRole('textbox').fill('Hello')
+    await page.getByRole('textbox').press('Enter')
+    await expect(page.locator('.assistant').last()).toHaveText('Penalty ' + penalty)
+    await expect(page.locator('#status')).toHaveText('Reply complete.')
+  }
 })

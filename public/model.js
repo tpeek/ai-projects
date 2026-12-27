@@ -45,7 +45,13 @@ self.onmessage = async ({ data: { model, messages } }) => {
         }).length
       while (messages.length > 1 && tokenCount() > 896) messages.splice(0, 2)
     }
-    await generate(messages, { max_new_tokens: 128, do_sample: false, streamer })
+    await generate(messages, {
+      max_new_tokens: 128,
+      do_sample: false,
+      // Without a mild penalty Supra often repeats itself until the token limit.
+      repetition_penalty: model === 'supra' ? 1.1 : 1,
+      streamer,
+    })
     self.postMessage({ done: true })
   } catch (error) {
     console.error(error)
