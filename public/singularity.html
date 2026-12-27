@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Make Me Feel the Singularity · AI Projects</title>
+    <meta
+      name="description"
+      content="A daily series of original browser experiments about machine intelligence and the limits of human intuition."
+    />
+    <link rel="canonical" href="https://ai.tylerpeek.com/singularity.html" />
+    <link rel="stylesheet" href="./singularity/stage.css" />
+    <script defer src="./analytics.js"></script>
+    <script type="module" src="./singularity/stage.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="./">← AI Projects</a>
+        <h1>Make Me Feel the Singularity</h1>
+      </header>
+      <canvas aria-hidden="true"></canvas>
+      <section aria-label="Performance">
+        <p id="caption" aria-hidden="true"></p>
+        <div class="bar">
+          <h2>Between Two Ticks</h2>
+          <div id="controls" hidden>
+            <button type="button">Play</button
+            ><input
+              type="range"
+              aria-label="Elapsed seconds"
+              min="0"
+              max="32"
+              step="0.1"
+              value="0"
+            />
+          </div>
+          <details>
+            <summary>Editions</summary>
+            <nav aria-label="Editions">
+              <a href="?day=2026-12-27" data-art="second" data-duration="32"
+                ><time datetime="2026-12-27">27 Dec 2026</time> · <span>Between Two Ticks</span></a
+              >
+            </nav>
+          </details>
+        </div>
+        <p id="description">
+          A clock stops just before midnight. Its marks grow clocks of their own, each thinking
+          faster than the last. Thousands of dials form an iris. The eye turns to watch you before
+          the second hand can finish its step.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
