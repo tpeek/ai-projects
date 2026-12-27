@@ -8,8 +8,7 @@ const history = []
 const picker = document.querySelector('#model')
 const hint = document.querySelector('#hint')
 const hints = {
-  veyra: hint.textContent,
-  supra: 'A small alternative for short instructions. Replies can be unreliable.',
+  supra: hint.textContent,
   smol: 'Try short questions and follow-ups with a mid-sized download.',
   smol360: 'A larger version of SmolLM2. Uses more memory than the 135M model.',
   qwen: 'Largest download. Try questions in different languages.',

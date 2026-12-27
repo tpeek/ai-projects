@@ -13,14 +13,14 @@ self.postMessage({done:true})
   await page.goto('/tiny-chat.html')
   const input = page.getByRole('textbox')
   const picker = page.getByRole('combobox')
-  await expect(picker).toHaveValue('veyra')
+  await expect(picker).toHaveValue('supra')
   for (const n of [1, 3]) {
     await input.fill('Hello')
     await input.press('Enter')
-    await expect(page.getByRole('log')).toContainText('veyra Messages ' + n)
+    await expect(page.getByRole('log')).toContainText('supra Messages ' + n)
   }
-  await expect(picker.locator('option')).toHaveCount(5)
-  for (const model of ['supra', 'smol', 'smol360', 'qwen', 'veyra']) {
+  await expect(picker.locator('option')).toHaveCount(4)
+  for (const model of ['smol', 'smol360', 'qwen', 'supra']) {
     const previous = await page.locator('#hint').textContent()
     await picker.selectOption(model)
     await expect(page.locator('#hint')).not.toHaveText(previous)
