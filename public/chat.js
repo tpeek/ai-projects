@@ -9,8 +9,9 @@ const picker = document.querySelector('#model')
 const hint = document.querySelector('#hint')
 const hints = {
   supra: hint.textContent,
+  falcon: 'Accurate for its size. Replies can be long-winded.',
   smol: 'Try short questions and follow-ups with a mid-sized download.',
-  smol360: 'Largest download and the most accurate. Uses more memory than the others.',
+  smol360: 'Largest download. Uses more memory than the others.',
 }
 hint.textContent = hints[picker.value]
 let worker
