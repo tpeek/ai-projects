@@ -22,11 +22,11 @@
       <label for="model">Model</label>
       <select id="model" aria-describedby="hint">
         <option value="supra">Supra 50M · 53 MB</option>
-        <option value="falcon">Falcon H1 90M · 95 MB</option>
+        <option value="falcon" selected>Falcon H1 90M · 95 MB</option>
         <option value="smol">SmolLM2 135M · 137 MB</option>
         <option value="smol360">SmolLM2 360M · 365 MB</option>
       </select>
-      <p id="hint">Smallest download. Replies are often repetitive or inaccurate.</p>
+      <p id="hint">Accurate for its size. Replies can be long-winded.</p>
       <noscript>Enable JavaScript to chat.</noscript>
       <div role="log" aria-label="Conversation" id="messages"></div>
       <p role="status" id="status">This tiny model can make mistakes.</p>
@@ -40,6 +40,12 @@
           autocomplete="off"
         /><button type="submit">Send</button>
       </form>
+      <p>
+        <a href="https://huggingface.co/tpeek/Falcon-H1-Tiny-90M-Instruct-web"
+          >Falcon-H1-Tiny-90M-Instruct-web</a
+        >
+        is built using Falcon LLM technology from the Technology Innovation Institute.
+      </p>
     </main>
   </body>
 </html>

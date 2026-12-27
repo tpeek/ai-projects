@@ -19,7 +19,7 @@ Your first message loads Transformers.js from jsDelivr and the selected model fr
 | [SmolLM2 135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct)    |   137 MB |
 | [SmolLM2 360M](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct)    |   365 MB |
 
-All four models run locally in a WebAssembly worker. Switching models releases the previous worker and keeps the conversation. Up to two recent exchanges accompany each prompt, subject to the model’s context limit. Choose **New chat** to clear the conversation before comparing replies. The Falcon file is our own browser conversion of [Falcon-H1-Tiny-90M-Instruct](https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct), under the [Falcon LLM license](https://falconllm.tii.ae/falcon-terms-and-conditions.html). Its repository includes the conversion script. Small models can confidently give incorrect answers even to simple questions.
+All four models run locally in a WebAssembly worker. Switching models releases the previous worker and keeps the conversation. Up to two recent exchanges accompany each prompt, subject to the model’s context limit. Choose **New chat** to clear the conversation before comparing replies. The Falcon file is our own browser conversion of [Falcon-H1-Tiny-90M-Instruct](https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct), under the [Falcon LLM license](https://falconllm.tii.ae/falcon-terms-and-conditions.html). Falcon-H1-Tiny-90M-Instruct-web is built using Falcon LLM technology from the Technology Innovation Institute. Its repository includes the conversion script. Small models can confidently give incorrect answers even to simple questions.
 
 ## Development
 

@@ -14,14 +14,17 @@ self.postMessage({done:true})
   await page.goto('/tiny-chat.html')
   const input = page.getByRole('textbox')
   const picker = page.getByRole('combobox')
-  await expect(picker).toHaveValue('supra')
+  await expect(picker).toHaveValue('falcon')
+  await expect(page.getByRole('main')).toContainText(
+    'is built using Falcon LLM technology from the Technology Innovation Institute',
+  )
   for (const n of [1, 3]) {
     await input.fill('Hello')
     await input.press('Enter')
-    await expect(page.getByRole('log')).toContainText('supra Messages ' + n)
+    await expect(page.getByRole('log')).toContainText('falcon Messages ' + n)
   }
   await expect(picker.locator('option')).toHaveCount(4)
-  for (const model of ['falcon', 'smol', 'smol360', 'supra']) {
+  for (const model of ['smol', 'smol360', 'supra', 'falcon']) {
     const previous = await page.locator('#hint').textContent()
     await picker.selectOption(model)
     await expect(page.locator('#hint')).not.toHaveText(previous)
