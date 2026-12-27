@@ -71,3 +71,7 @@ Node coverage appears in the Actions summary.
 
 See the [accessibility plan](ACCESSIBILITY-PLAN.md), [security settings](SECURITY.md)
 and [roadmap](ROADMAP.md).
+
+## [AI Pulse](https://ai.tylerpeek.com/ai-pulse.html)
+
+Run `node tools/reddit-pulse.js` from a network with public Reddit listing access to compare weekly scores across ten AI communities. It prints one result for editorial review and fails if coverage is incomplete. The static card links to the combined weekly ranking when scores are unavailable. No visitor requests to Reddit are needed to render the page.
