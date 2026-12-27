@@ -21,7 +21,7 @@ test('filter cards by title or description, then clear the search', async ({ pag
   await expect(cards).toHaveCount(0)
   await expect(page.getByRole('status')).toContainText('No projects found')
   await input.clear()
-  await expect(cards).toHaveCount(3)
+  await expect(cards).toHaveCount(4)
 })
 
 test('theme follows the system and remembers a manual override', async ({ page }) => {
@@ -45,4 +45,18 @@ test('open AI Pulse and compare the two rankings', async ({ page }) => {
   await expect(page.locator('.clock a')).toHaveAttribute('href', 'https://www.singularityclock.ai/')
   await page.locator('summary').click()
   await expect(page.locator('details p')).toBeVisible()
+})
+
+test('a dated performance can pause, seek and replay', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/singularity.html?day=2026-12-27')
+  await page.getByRole('button', { name: 'Pause' }).click()
+  const slider = page.getByRole('slider')
+  await slider.fill('24')
+  await expect(page.locator('#caption')).toHaveText('Then it noticed me.')
+  await slider.press('End')
+  await page.getByRole('button', { name: 'Replay' }).click()
+  await expect(page.locator('#caption')).toHaveText('I gave it one second.')
+  await page.locator('summary').click()
+  await expect(page.locator('[aria-current=page]')).toContainText('Between Two Ticks')
 })

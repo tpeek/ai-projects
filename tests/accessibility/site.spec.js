@@ -17,6 +17,11 @@ for (const path of pages) {
           .toBe(true)
       }
       await scan('initial')
+      if (path.includes('singularity')) {
+        await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+        await page.getByRole('slider').press('End')
+        await scan('end of performance')
+      }
       if (path.includes('tiny-worlds')) {
         await page.getByText('Read on').click()
         await scan('two sentences')

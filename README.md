@@ -21,6 +21,12 @@ Your first message loads Transformers.js from jsDelivr and the selected model fr
 
 All four models run locally in a WebAssembly worker. Switching models releases the previous worker and keeps the conversation. Up to two recent exchanges accompany each prompt, subject to the model’s context limit. Choose **New chat** to clear the conversation before comparing replies. The Falcon file is our own browser conversion of [Falcon-H1-Tiny-90M-Instruct](https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct), under the [TII Falcon License](https://falconllm.tii.ae/falcon-terms-and-conditions.html). Falcon-H1-Tiny-90M-Instruct-web is built using artificial intelligence technology from the Technology Innovation Institute. Its repository includes the conversion script. Small models can confidently give incorrect answers even to simple questions.
 
+## [Make Me Feel the Singularity](https://ai.tylerpeek.com/singularity.html)
+
+A local Codex automation creates an original browser performance each day. Prepend a dated link in the Editions navigation, update the fallback title and description, and add an independent module under public/singularity. Export a text description and a draw function taking the 2D context, width, height, elapsed seconds and normalized pointer coordinates. Return a caption. Keep seeking deterministic and test old links.
+
+[Between Two Ticks](https://ai.tylerpeek.com/singularity.html?day=2026-12-27) uses four generations of clocks and 4,200 iris fibers spaced by the [golden angle](https://mathcs.holycross.edu/~groberts/Courses/Mont2/2012/Handouts/Lectures/Fib.pdf#page=85). The series takes its prompt from [Neurogence’s post](https://www.reddit.com/r/singularity/comments/1yr6xrb/opus_56_make_me_feel_the_singularity_everything/).
+
 ## Development
 
 Use Node 22.22.2 (or a version matching the engines field in package.json). Install with `npm ci --ignore-scripts`, then run
