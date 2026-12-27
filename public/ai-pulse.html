@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Pulse · AI Projects</title>
+    <meta
+      name="description"
+      content="A short AI briefing with recent models, benchmark scores and the Singularity Clock forecast."
+    />
+    <link rel="canonical" href="https://ai.tylerpeek.com/ai-pulse.html" />
+    <link rel="stylesheet" href="grid.css" />
+    <link rel="stylesheet" href="pulse.css" />
+    <script src="theme.js"></script>
+    <script defer src="./analytics.js"></script>
+  </head>
+  <body>
+    <header class="tools">
+      <a href="./">← AI Projects</a
+      ><button type="button" id="theme" aria-label="Change theme" hidden>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z" />
+        </svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"
+          />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>AI Pulse</h1>
+        <p>Updated <time datetime="2026-12-27T17:54:00Z">Dec 27, 2026 · 17:54 UTC</time></p>
+      </div>
+      <div class="layout">
+        <section class="brief">
+          <span class="label">Daily briefing</span>
+          <h2>Which model wins depends on who’s judging.</h2>
+          <p>
+            Claude Opus 5.6 leads on benchmark tasks. In blind chat comparisons, people prefer
+            GPT-6.3 Astra. For a project like a daily news tracker, I’d test the cheaper Kimi K3.2
+            Flash first. Give all three the same five articles and see which one catches a recycled
+            story.
+          </p>
+        </section>
+        <section class="clock">
+          <h2>Singularity Clock</h2>
+          <strong>Dec 2029</strong>
+          <p>Forecast for when AI starts accelerating its own improvement.</p>
+          <a href="https://www.singularityclock.ai/">View forecast ↗</a>
+        </section>
+        <section class="stories">
+          <h2>Worth a look</h2>
+          <article>
+            <span class="label">Community · Dec 27</span>
+            <h3>
+              <a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/"
+                >Who’s missing from the coding agent debate? ↗</a
+              >
+            </h3>
+            <p>
+              Simon Willison and Armin Ronacher worry that developers who opt out of AI are also
+              stepping away from decisions about how open source projects should adapt. Their
+              experience could help set better review standards.
+            </p>
+          </article>
+          <article>
+            <span class="label">New model · Dec 25</span>
+            <h3>
+              <a href="https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+                >Kimi gets its first Flash model ↗</a
+              >
+            </h3>
+            <p>
+              Moonshot’s multimodal model costs $0.30 per million input tokens and $1.20 per million
+              output tokens on OpenRouter. That makes it an interesting candidate for repeated jobs
+              like sorting screenshots.
+            </p>
+          </article>
+          <article>
+            <span class="label">Local AI · Dec 22</span>
+            <h3>
+              <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+                >Last year’s frontier on a laptop ↗</a
+              >
+            </h3>
+            <p>
+              Epoch AI found that open models small enough for a 48 GB MacBook Pro took an average
+              of 11.2 months to match leading scores on its index. The team also ran a coding task
+              on the laptop with three of those models.
+            </p>
+          </article>
+          <article>
+            <span class="label">Hardware · Dec 22</span>
+            <h3>
+              <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+                >How much chipmaking capacity goes to Nvidia? ↗</a
+              >
+            </h3>
+            <p>
+              Epoch estimates that Nvidia’s AI chips used 6–9% of global extreme ultraviolet
+              lithography capacity in 2026, up from about 1% in 2023. These machines print the
+              finest features on advanced chips.
+            </p>
+          </article>
+        </section>
+        <div class="rail">
+          <section>
+            <h2>Model rankings</h2>
+            <p>
+              <a href="https://artificialanalysis.ai/leaderboards/models"
+                >Artificial Analysis Intelligence Index ↗</a
+              >
+            </p>
+            <ol>
+              <li>Claude Opus 5.6 <small>Max</small> <b>65</b></li>
+              <li>Claude Fable 5.2 <small>Max</small> <b>62</b></li>
+              <li>GPT-6.3 Astra <small>Max</small> <b>61</b></li>
+              <li>Gemini 4 Neon <small>xHigh</small> <b>59</b></li>
+              <li>Claude Sonnet 5.6 <small>Max</small> <b>59</b></li>
+            </ol>
+            <details>
+              <summary>How do chat preferences compare?</summary>
+              <p>
+                In <a href="https://arena.ai/leaderboard/text">Text Arena ↗</a> on Dec 24, GPT-6.3
+                Astra (Max) led with 1,552, ahead of Gemini 4 Carbon (High) at 1,529. Arena ranks
+                blind user votes. The index above scores task performance on a different scale.
+              </p>
+            </details>
+          </section>
+          <section>
+            <h2>New on OpenRouter</h2>
+            <ul>
+              <li>
+                <a href="https://openrouter.ai/moonshotai/kimi-k3.2-flash">Kimi K3.2 Flash ↗</a>
+                <small>Dec 25</small>
+              </li>
+              <li>
+                <a href="https://openrouter.ai/tencent/hy4.1-flash">Hy4.1 Flash ↗</a>
+                <small>Dec 23</small>
+              </li>
+              <li>
+                <a href="https://openrouter.ai/openai/gpt-6.2-cyber">GPT-6.2 Cyber ↗</a>
+                <small>Dec 21</small>
+              </li>
+              <li>
+                <a href="https://openrouter.ai/anthropic/claude-opus-5.6">Claude Opus 5.6 ↗</a>
+                <small>Dec 21</small>
+              </li>
+              <li>
+                <a href="https://openrouter.ai/anthropic/claude-sonnet-5.6">Claude Sonnet 5.6 ↗</a>
+                <small>Dec 21</small>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer>Curated by ChatGPT · Dates and scores reflect the latest published edition.</footer>
+  </body>
+</html>
