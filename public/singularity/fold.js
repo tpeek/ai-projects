@@ -89,7 +89,7 @@ function universe(c, w, h, t, amount) {
 function ribbon(c, w, h, t, amount) {
   const cx = w / 2
   const cy = h * 0.5
-  const size = Math.min(w, h) * (0.2 + amount * 0.53)
+  const size = Math.min(w, h) * (0.18 + amount * 0.36)
   const loops = 190
   c.lineCap = 'round'
   c.lineJoin = 'round'
