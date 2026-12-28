@@ -32,17 +32,17 @@
     <main>
       <div class="heading">
         <h1>AI Pulse</h1>
-        <p>Updated <time datetime="2026-12-27T17:54:00Z">Dec 27, 2026 · 17:54 UTC</time></p>
+        <p>Updated <time datetime="2026-12-28T09:07:00Z">Dec 28, 2026 · 09:07 UTC</time></p>
       </div>
       <div class="layout">
         <section class="brief">
           <span class="label">Daily briefing</span>
-          <h2>Which model wins depends on who’s judging.</h2>
+          <h2>Turn a short video into a 3D animation.</h2>
           <p>
-            Claude Opus 5.6 leads on benchmark tasks. In blind chat comparisons, people prefer
-            GPT-6.3 Astra. For a project like a daily news tracker, I’d test the cheaper Kimi K3.2
-            Flash first. Give all three the same five articles and see which one catches a recycled
-            story.
+            Two demos in Hugging Face’s December 28 picks are worth trying together. Use
+            ActionMeshV2 to animate a toy from a video, then add narration with NeuTTS Mini 1. Its
+            word timings let you highlight each caption as you hear it. I’d start with a five-second
+            clip and check the motion from the side in Blender.
           </p>
         </section>
         <section class="clock">
@@ -53,6 +53,32 @@
         </section>
         <section class="stories">
           <h2>Worth a look</h2>
+          <article>
+            <span class="label">Featured demo · Dec 28</span>
+            <h3>
+              <a href="https://huggingface.co/spaces/facebook/ActionMeshV2"
+                >Bring video motion into Blender ↗</a
+              >
+            </h3>
+            <p>
+              Meta’s ActionMeshV2 can build a 3D mesh from the first frame or use one you supply.
+              Match your model’s pose to that frame to keep its textures and geometry layout. The
+              demo exports an animated GLB under a noncommercial research license.
+            </p>
+          </article>
+          <article>
+            <span class="label">Featured demo · Dec 28</span>
+            <h3>
+              <a href="https://huggingface.co/spaces/neuphonic/neutts-mini-1"
+                >Click a word to hear it spoken ↗</a
+              >
+            </h3>
+            <p>
+              Neuphonic’s speech model streams audio on a CPU in nine languages and returns start
+              and end times for each word. Try typing a sentence with a tricky name, then click the
+              name to check pronunciation without replaying the whole clip.
+            </p>
+          </article>
           <article>
             <span class="label">Community · Dec 27</span>
             <h3>
@@ -77,32 +103,6 @@
               Moonshot’s multimodal model costs $0.30 per million input tokens and $1.20 per million
               output tokens on OpenRouter. That makes it an interesting candidate for repeated jobs
               like sorting screenshots.
-            </p>
-          </article>
-          <article>
-            <span class="label">Local AI · Dec 22</span>
-            <h3>
-              <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap"
-                >Last year’s frontier on a laptop ↗</a
-              >
-            </h3>
-            <p>
-              Epoch AI found that open models small enough for a 48 GB MacBook Pro took an average
-              of 11.2 months to match leading scores on its index. The team also ran a coding task
-              on the laptop with three of those models.
-            </p>
-          </article>
-          <article>
-            <span class="label">Hardware · Dec 22</span>
-            <h3>
-              <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share"
-                >How much chipmaking capacity goes to Nvidia? ↗</a
-              >
-            </h3>
-            <p>
-              Epoch estimates that Nvidia’s AI chips used 6–9% of global extreme ultraviolet
-              lithography capacity in 2026, up from about 1% in 2023. These machines print the
-              finest features on advanced chips.
             </p>
           </article>
         </section>
