@@ -25,7 +25,7 @@ All four models run locally in a WebAssembly worker. Switching models releases t
 
 A local Codex automation creates an original browser performance each day. Prepend a dated link in the Editions navigation, update the fallback title and description, and add an independent module under public/singularity. Export a text description and a draw function taking the 2D context, width, height, elapsed seconds and normalized pointer coordinates. Return a caption. Keep seeking deterministic and test old links.
 
-[Between Two Ticks](https://ai.tylerpeek.com/singularity.html?day=2026-12-27) uses four generations of clocks and 4,200 iris fibers spaced by the [golden angle](https://mathcs.holycross.edu/~groberts/Courses/Mont2/2012/Handouts/Lectures/Fib.pdf#page=85). The series takes its prompt from [Neurogence’s post](https://www.reddit.com/r/singularity/comments/1yr6xrb/opus_56_make_me_feel_the_singularity_everything/).
+[The Beads That Became a Universe](https://ai.tylerpeek.com/singularity.html?day=2026-12-28) begins with 100 amino-acid beads and the [20^100 possible proteins](https://www.nature.com/articles/s41586-024-07966-0) they can spell, then folds one line in the spirit of the [261,552,403 predicted models](https://alphafold.ebi.ac.uk/faq) now available through AlphaFold DB. The series takes its prompt from [Neurogence’s post](https://www.reddit.com/r/singularity/comments/1yr6xrb/opus_56_make_me_feel_the_singularity_everything/).
 
 ## Development
 
