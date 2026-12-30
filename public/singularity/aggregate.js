@@ -43,7 +43,8 @@ function occupiedNear(x, y) {
 
 function addParticle() {
   for (let attempt = 0; attempt < 100; attempt++) {
-    const base = points[Math.floor(random() * points.length)]
+    const frontier = Math.max(1, Math.floor(points.length * 0.25))
+    const base = points[points.length - 1 - Math.floor(random() * frontier)]
     const direction = dirs[Math.floor(random() * dirs.length)]
     const x = base[0] + direction[0]
     const y = base[1] + direction[1]
