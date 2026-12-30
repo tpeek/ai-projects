@@ -31,16 +31,6 @@ function reset() {
 
 reset()
 
-function occupiedNear(x, y) {
-  for (let dy = -1; dy <= 1; dy++) {
-    for (let dx = -1; dx <= 1; dx++) {
-      if (dx === 0 && dy === 0) continue
-      if (cells[(y + dy) * N + x + dx]) return true
-    }
-  }
-  return false
-}
-
 function addParticle() {
   for (let attempt = 0; attempt < 100; attempt++) {
     const frontier = Math.max(1, Math.floor(points.length * 0.25))
