@@ -1,4 +1,3 @@
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 export const description =
   'A seed waits in an empty field. Particles wander with no plan, then stick one at a time until chance has assembled a tree.'
 
