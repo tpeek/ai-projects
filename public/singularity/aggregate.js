@@ -13,6 +13,7 @@ let cells = new Uint8Array(N * N)
 let points = []
 let particles = 0
 let randomState = 0xdec30d30
+let maxRadius = 0
 
 const random = () => {
   randomState = (randomState * 1664525 + 1013904223) >>> 0
@@ -25,6 +26,7 @@ function reset() {
   points = [[mid, mid]]
   particles = 0
   randomState = 0xdec30d30
+  maxRadius = 0
 }
 
 reset()
@@ -40,19 +42,22 @@ function occupiedNear(x, y) {
 }
 
 function addParticle() {
-  const radius = Math.min(N * 0.46, 9 + Math.sqrt(points.length) * 2.7)
+  const radius = Math.min(N * 0.46, 6 + maxRadius + 4)
+  const limit = Math.min(N * 0.48, radius + 12)
   for (let attempt = 0; attempt < 80; attempt++) {
     const angle = random() * Math.PI * 2
     let x = Math.round(mid + Math.cos(angle) * radius)
     let y = Math.round(mid + Math.sin(angle) * radius)
     for (let walk = 0; walk < 18000; walk++) {
       if (x < 2 || x > N - 3 || y < 2 || y > N - 3) break
+      if (Math.hypot(x - mid, y - mid) > limit) break
       if (occupiedNear(x, y)) {
         const index = y * N + x
         if (!cells[index]) {
           cells[index] = 1
           points.push([x, y])
-          return
+          maxRadius = Math.max(maxRadius, Math.hypot(x - mid, y - mid))
+          return true
         }
       }
       const direction = dirs[Math.floor(random() * dirs.length)]
@@ -60,6 +65,7 @@ function addParticle() {
       y += direction[1]
     }
   }
+  return false
 }
 
 function targetParticles(t) {
@@ -87,8 +93,7 @@ function drawCluster(c, w, h, t) {
   const total = targetParticles(t)
   if (total < particles) reset()
   while (particles < total) {
-    addParticle()
-    particles++
+    if (addParticle()) particles++
   }
   const size = Math.min(w, h) * 0.72
   const left = (w - size) / 2
