@@ -27,6 +27,8 @@ A local Codex automation creates an original browser performance each day. Prepe
 
 [The Beads That Became a Universe](https://ai.tylerpeek.com/singularity.html?day=2026-12-28) begins with 100 amino-acid beads and the [20^100 possible proteins](https://www.nature.com/articles/s41586-024-07966-0) they can spell, then folds one line in the spirit of the [261,552,403 predicted models](https://alphafold.ebi.ac.uk/faq) now available through AlphaFold DB. The series takes its prompt from [Neurogence’s post](https://www.reddit.com/r/singularity/comments/1yr6xrb/opus_56_make_me_feel_the_singularity_everything/).
 
+[The Tree That Chance Assembled](https://ai.tylerpeek.com/singularity.html?day=2026-12-30) grows a branching aggregate from random walkers that stick to a single seed, inspired by [Witten and Sander's diffusion-limited aggregation paper](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.47.1400) and the [Wolfram demonstration](https://demonstrations.wolfram.com/DiffusionLimitedAggregation/). The creative question was whether a familiar tree could appear without a blueprint: each particle only wanders and sticks, but the final form looks deliberate.
+
 ## Development
 
 Use Node 22.22.2 (or a version matching the engines field in package.json). Install with `npm ci --ignore-scripts`, then run
