@@ -1,3 +1,4 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 export const description =
   'A seed waits in an empty field. Particles wander with no plan, then stick one at a time until chance has assembled a tree.'
 
@@ -42,28 +43,18 @@ function occupiedNear(x, y) {
 }
 
 function addParticle() {
-  const radius = Math.min(N * 0.46, 6 + maxRadius + 4)
-  const limit = Math.min(N * 0.48, radius + 12)
-  for (let attempt = 0; attempt < 80; attempt++) {
-    const angle = random() * Math.PI * 2
-    let x = Math.round(mid + Math.cos(angle) * radius)
-    let y = Math.round(mid + Math.sin(angle) * radius)
-    for (let walk = 0; walk < 18000; walk++) {
-      if (x < 2 || x > N - 3 || y < 2 || y > N - 3) break
-      if (Math.hypot(x - mid, y - mid) > limit) break
-      if (occupiedNear(x, y)) {
-        const index = y * N + x
-        if (!cells[index]) {
-          cells[index] = 1
-          points.push([x, y])
-          maxRadius = Math.max(maxRadius, Math.hypot(x - mid, y - mid))
-          return true
-        }
-      }
-      const direction = dirs[Math.floor(random() * dirs.length)]
-      x += direction[0]
-      y += direction[1]
-    }
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const base = points[Math.floor(random() * points.length)]
+    const direction = dirs[Math.floor(random() * dirs.length)]
+    const x = base[0] + direction[0]
+    const y = base[1] + direction[1]
+    if (x < 2 || x > N - 3 || y < 2 || y > N - 3) continue
+    const index = y * N + x
+    if (cells[index]) continue
+    cells[index] = 1
+    points.push([x, y])
+    maxRadius = Math.max(maxRadius, Math.hypot(x - mid, y - mid))
+    return true
   }
   return false
 }
