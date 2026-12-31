@@ -4,11 +4,13 @@ test('latest singularity edition plays and archived edition remains available', 
   page,
 }) => {
   await page.goto('/singularity.html')
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText('The Tree That Chance Assembled')
-  await expect(page.locator('a[data-art="aggregate"]')).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(
+    'The Pendulum That Forgot Its Future',
+  )
+  await expect(page.locator('a[data-art="pendulum"]')).toHaveAttribute('aria-current', 'page')
   await page.getByRole('slider').fill('38')
   await expect(page.getByRole('button')).toHaveText('Replay')
-  await expect(page.locator('#caption')).toHaveText('A tree has assembled itself from footsteps.')
+  await expect(page.locator('#caption')).toHaveText('It is not random. It is beyond our reach.')
 
   await page.goto('/singularity.html?day=2026-12-27')
   await expect(page.getByRole('heading', { level: 2 })).toHaveText('Between Two Ticks')
@@ -18,9 +20,9 @@ test('latest singularity edition plays and archived edition remains available', 
 
 test('reduced motion exposes a readable paused performance', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/singularity.html?day=2026-12-30')
+  await page.goto('/singularity.html?day=2026-12-31')
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
-  await expect(page.locator('#description')).toContainText('A seed waits in an empty field')
+  await expect(page.locator('#description')).toContainText('Two ordinary pendulums swing')
   await expect(page.getByRole('slider')).toHaveValue('0')
 })
 
@@ -35,7 +37,7 @@ test('capture the performance arc at phone and desktop sizes', async ({
   ]) {
     await page.setViewportSize(viewport)
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/singularity.html?day=2026-12-30')
+    await page.goto('/singularity.html?day=2026-12-31')
     for (const second of [0, 12, 20, 30, 38]) {
       await page.getByRole('slider').fill(String(second))
       await info.attach(`${viewport.name}-${second}s`, {
