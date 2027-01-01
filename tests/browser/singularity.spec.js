@@ -5,12 +5,14 @@ test('latest singularity edition plays and archived edition remains available', 
 }) => {
   await page.goto('/singularity.html')
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(
-    'The Pendulum That Forgot Its Future',
+    'The Cube That Learned a New Direction',
   )
-  await expect(page.locator('a[data-art="pendulum"]')).toHaveAttribute('aria-current', 'page')
-  await page.getByRole('slider').fill('38')
+  await expect(page.locator('a[data-art="tesseract"]')).toHaveAttribute('aria-current', 'page')
+  await page.getByRole('slider').fill('36')
   await expect(page.getByRole('button')).toHaveText('Replay')
-  await expect(page.locator('#caption')).toHaveText('It is not random. It is beyond our reach.')
+  await expect(page.locator('#caption')).toHaveText(
+    'It is still one object. Your eyes are the thing that is missing.',
+  )
 
   await page.goto('/singularity.html?day=2026-12-27')
   await expect(page.getByRole('heading', { level: 2 })).toHaveText('Between Two Ticks')
@@ -20,9 +22,9 @@ test('latest singularity edition plays and archived edition remains available', 
 
 test('reduced motion exposes a readable paused performance', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/singularity.html?day=2026-12-31')
+  await page.goto('/singularity.html?day=2027-01-01')
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
-  await expect(page.locator('#description')).toContainText('Two ordinary pendulums swing')
+  await expect(page.locator('#description')).toContainText('A cube has six faces')
   await expect(page.getByRole('slider')).toHaveValue('0')
 })
 
@@ -37,8 +39,8 @@ test('capture the performance arc at phone and desktop sizes', async ({
   ]) {
     await page.setViewportSize(viewport)
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/singularity.html?day=2026-12-31')
-    for (const second of [0, 12, 20, 30, 38]) {
+    await page.goto('/singularity.html?day=2027-01-01')
+    for (const second of [0, 12, 20, 30, 36]) {
       await page.getByRole('slider').fill(String(second))
       await info.attach(`${viewport.name}-${second}s`, {
         body: await page.screenshot(),
