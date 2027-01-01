@@ -31,6 +31,8 @@ A local Codex automation creates an original browser performance each day. Prepe
 
 [The Pendulum That Forgot Its Future](https://ai.tylerpeek.com/singularity.html?day=2026-12-31) uses a deterministic double pendulum to turn familiar clockwork into a portrait of unpredictability. It draws on [Harvard's chaotic-pendulum demonstration](https://sciencedemonstrations.fas.harvard.edu/presentations/chaotic-pendulum) and the [American Journal of Physics study by Shinbrot et al.](https://doi.org/10.1119/1.16860), which measured exponential sensitivity to initial conditions.
 
+[The Cube That Learned a New Direction](https://ai.tylerpeek.com/singularity.html?day=2027-01-01) rotates a tesseract: a familiar cube projected from four dimensions. The creative question was whether a perfectly orderly object could make an extra direction feel physically present. Sources: [Wolfram MathWorld's tesseract reference](https://mathworld.wolfram.com/Tesseract.html), [Harvard's projection notes](https://people.math.harvard.edu/~knill/teaching/math21b2003/4dcube/index.html), and the [Wolfram four-cube demonstration](https://demonstrations.wolfram.com/ProjectionsOfTheFourCube/).
+
 ## Development
 
 Use Node 22.22.2 (or a version matching the engines field in package.json). Install with `npm ci --ignore-scripts`, then run
