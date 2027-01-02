@@ -32,17 +32,16 @@
     <main>
       <div class="heading">
         <h1>AI Pulse</h1>
-        <p>Updated <time datetime="2027-01-01T21:06:00Z">Jan 1, 2027 · 21:06 UTC</time></p>
+        <p>Updated <time datetime="2027-01-02T12:07:00Z">Jan 2, 2027 · 12:07 UTC</time></p>
       </div>
       <div class="layout">
         <section class="brief">
           <span class="label">Daily briefing</span>
-          <h2>Review what went into Claude chat titles</h2>
+          <h2>Check what your agent benchmark actually grades</h2>
           <p>
-            Anthropic says Claude shared chat, project and artifact titles with its fraud prevention
-            vendor, Sift. Titles could quote prompts verbatim. If your team used Claude with
-            sensitive material, check which apps and dates apply and include generated titles in
-            your privacy review.
+            A new audit flags grading flaws across 15 agent benchmarks. Before you switch models
+            over a small leaderboard lead, review a sample of failed runs and see whether your tests
+            accept valid solutions that take a different route.
           </p>
         </section>
         <section class="clock">
@@ -96,15 +95,17 @@
             </p>
           </article>
           <article>
-            <span class="label">Open weights · Dec 31</span>
+            <span class="label">Research · Dec 31</span>
             <h3>
-              <a href="https://river.ai/river-1-base">River AI releases River-1-Base ↗</a>
+              <a href="https://arxiv.org/abs/2612.50941"
+                >An audit finds grading flaws in agent benchmarks ↗</a
+              >
             </h3>
             <p>
-              River AI reports 2.66 trillion total parameters, 52.8 billion active per token and a
-              million-token context window. The active count helps explain compute per token, while
-              the full checkpoint still matters for memory. This is a base model for teams that want
-              to fine-tune or benchmark it.
+              Across 15 benchmarks, the authors’ model-assisted audit flagged serious flaws in 17%
+              to 96% of tasks, depending on the benchmark. In three leaderboards, rerunning
+              submissions with revised graders changed 0.7% to 4.4% of outcomes. The study is a
+              preprint.
             </p>
           </article>
         </section>
